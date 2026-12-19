@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Herbaciarz</title>
+<meta name="description" content="Herbaciarz: ReClaw i stare gry na konsolach. Homebrew na Switcha, PS Vitę, 3DS i PS3.">
+<meta property="og:title" content="Herbaciarz">
+<meta property="og:description" content="Stare gry na Switchu, Vicie, 3DS i PS3.">
+<meta name="theme-color" content="#ffc531">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Calistoga;src:url(fonts/calistoga-latin-ext-400-normal.woff2);font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Calistoga;src:url(fonts/calistoga-latin-400-normal.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Instrument;font-weight:400 700;src:url(fonts/instrument-sans-latin-ext-wght-normal.woff2);font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Instrument;font-weight:400 700;src:url(fonts/instrument-sans-latin-wght-normal.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light;--yellow:#ffc531;--ink:#2c1015;--tea:#7a1f12;--blue:#1d4f9f;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--yellow);color:var(--ink);font:17px/1.6 Instrument,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Calistoga,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,60px)}h3{font-size:26px}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:.2em}
+.in{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:8px;font-weight:650;text-decoration:none;background:var(--ink);color:#fff}
+.btn:hover{text-decoration:underline}.btn.alt{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html:not([data-l=en]) [lang=en].t,html[data-l=en] [lang=pl].t{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:150px;background-color:#fff;background-image:repeating-linear-gradient(90deg,#1d4f9f99 0 30px,#0000 30px 60px),repeating-linear-gradient(#1d4f9f99 0 30px,#0000 30px 60px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:14px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+nav .me{font:24px Calistoga,Georgia,serif;margin-right:auto}
+nav button{min-width:44px;min-height:44px;border:2px solid var(--ink);border-radius:8px;background:none;color:inherit;font:650 16px Instrument,sans-serif;padding:0 12px;cursor:pointer}
+nav button:hover{background:var(--ink);color:#fff}
+.top{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}
+.top .say{padding:24px 0 180px}
+h1{font-size:clamp(44px,6.2vw,80px)}
+.say p{font-size:clamp(18px,1.7vw,21px);margin:22px 0 28px;max-width:36ch}
+.top svg{display:block;width:100%;height:auto;margin-bottom:34px}
+.st{animation:st 5s ease-in-out infinite alternate}.st+.st{animation-delay:-2.5s}
+@keyframes st{from{transform:translate(-5px,6px);opacity:.35}to{transform:translate(6px,-8px);opacity:.9}}
+@media(max-width:800px){.top{grid-template-columns:minmax(0,1fr)}.top .say{padding:26px 0 0}.top svg{max-width:520px;margin:auto auto 24px}.hero::after{height:110px}}
+@media(max-width:520px){nav{gap:0 18px}nav .me{flex:1 0 100%}nav{position:relative}nav button{position:absolute;right:0;top:14px}}
+</style>
+<header class="hero"><div class="in">
+<nav>
+  <a class="me" href="#">Herbaciarz</a>
+  <a href="#reclaw">ReClaw</a>
+  <a href="#herbata"><span class="t" lang="pl">Wsparcie</span><span class="t" lang="en">Support</span></a>
+  <a href="https://github.com/eHerbaciarz">GitHub</a>
+  <button id="lang" type="button" aria-label="Switch to English">EN</button>
+</nav>
+<div class="top">
+  <div class="say">
+    <h1><span class="t" lang="pl">Stare gry na konsole, przy herbacie</span><span class="t" lang="en">Old games on consoles, over tea</span></h1>
+    <p><span class="t" lang="pl">Jestem Herbaciarz. Biorę gry z dzieciństwa, uruchamiam je na Switchu, Vicie, 3DS i PS3, a potem testuję na prawdziwym sprzęcie.</span><span class="t" lang="en">I’m Herbaciarz, Polish for “tea maker”. I get my childhood games running on the Switch, Vita, 3DS and PS3, then test them on real hardware.</span></p>
+    <div class="row"><a class="btn" href="#reclaw"><span class="t" lang="pl">Zobacz ReClaw</span><span class="t" lang="en">See ReClaw</span></a></div>
+  </div>
+  <svg viewBox="0 0 640 540" role="img" aria-label="Szklanka herbaty w metalowym koszyczku i przenośna konsola na obrusie w kratę">
+    <g fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"><path class="st" d="M165 120c-26-32 24-50 0-92"/><path class="st" d="M222 124c-26-32 24-56 0-104"/></g>
+    <ellipse cx="216" cy="497" rx="158" ry="20" fill="#2c1015" opacity=".28"/>
+    <!-- szklanka -->
+    <path d="M112 148a104 15 0 0 0 208 0l-18 330H130z" fill="#fff" opacity=".5"/>
+    <path d="M115 200h202l-16 272H131z" fill="#b8400c"/><path d="M115 200h202l-3 44H118z" fill="#d9661a"/>
+    <ellipse cx="216" cy="200" rx="101" ry="14" fill="#ee8a2c"/>
+    <path d="M138 226l7 70" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".65"/>
+    <ellipse cx="216" cy="148" rx="104" ry="15" fill="none" stroke="#fff" stroke-width="6"/>
+    <!-- cytryna na brzegu szklanki -->
+    <g transform="translate(319 114) rotate(14)"><circle r="64" fill="#f2a900"/><circle r="56" fill="#fff6c9"/><g fill="#ffdc3d" stroke="#ffdc3d" stroke-width="6" stroke-linejoin="round"><path d="M3.8 -9.2L4.6 -43.8A46 46 0 0 1 27.7 -34.2z"/><path d="M9.2 -3.8L34.2 -27.7A46 46 0 0 1 43.8 -4.6z"/><path d="M9.2 3.8L43.8 4.6A46 46 0 0 1 34.2 27.7z"/><path d="M3.8 9.2L27.7 34.2A46 46 0 0 1 4.6 43.8z"/><path d="M-3.8 9.2L-4.6 43.8A46 46 0 0 1 -27.7 34.2z"/><path d="M-9.2 3.8L-34.2 27.7A46 46 0 0 1 -43.8 4.6z"/><path d="M-9.2 -3.8L-43.8 -4.6A46 46 0 0 1 -34.2 -27.7z"/><path d="M-3.8 -9.2L-27.7 -34.2A46 46 0 0 1 -4.6 -43.8z"/></g></g>
+    <path d="M319 146 317 180" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M112 148a104 15 0 0 0 207 0" fill="none" stroke="#fff" stroke-width="6"/>
+    <!-- koszyczek -->
+    <path d="M312 306c92-14 92 138-6 124" fill="none" stroke="#6f7a88" stroke-width="20"/><path d="M312 306c92-14 92 138-6 124" fill="none" stroke="#dce2e8" stroke-width="8"/>
+    <path d="M113 282h206l-3 34H116zM122 444h188l-2 46H126z" fill="#aeb8c3"/><path d="M113 282h206l-1 10H114zM122 444h188v9H122z" fill="#edf1f4"/>
+    <g fill="none" stroke="#aeb8c3" stroke-width="9"><path d="M118 316c0 70 66 70 66 128M184 316c0 70-62 70-62 128M184 316c0 70 64 70 64 128M248 316c0 70-64 70-64 128M248 316c0 70 60 70 60 128M314 316c0 70-66 70-66 128"/></g>
+    <!-- torebka -->
+    <path d="M146 202 113 149C84 150 60 200 62 300" fill="none" stroke="#fff" stroke-width="4"/>
+    <g transform="rotate(-6 62 340)"><path d="M32 312l14-14h32l14 14v66H32z" fill="#7a1f12"/><circle cx="62" cy="309" r="4" fill="#ffc531"/><text x="62" y="362" text-anchor="middle" font-family="Calistoga,Georgia,serif" font-size="42" fill="#ffc531">H</text></g>
+    <!-- konsola -->
+    <ellipse cx="480" cy="504" rx="158" ry="16" fill="#2c1015" opacity=".28"/>
+    <g transform="rotate(-5 480 420)">
+      <rect x="338" y="346" width="290" height="148" rx="38" fill="#2c1015"/><rect x="338" y="340" width="290" height="146" rx="38" fill="#e23b2e"/>
+      <rect x="396" y="354" width="174" height="118" rx="8" fill="#2c1015"/>
+      <svg x="403" y="361" width="160" height="104" viewBox="0 0 40 26" shape-rendering="crispEdges"><path fill="#58b7e8" d="M0 0h40v26H0z"/><path fill="#fff" d="M4 4h7v2H4zM6 3h3v1H6zM25 7h8v2h-8zM27 6h4v1h-4z"/><path fill="#ffc531" d="M33 2h4v4h-4z"/><path fill="#2f8f4e" d="M0 20h17v2H0zM23 20h17v2H23zM14 13h9v2h-9z"/><path fill="#7a3a1c" d="M0 22h17v4H0zM23 22h17v4H23zM14 15h9v1h-9z"/><path fill="#fff" d="M7 14h5v6H7zM12 15h2v1h-2zM12 18h2v1h-2zM13 16h1v2h-1z"/><path fill="#b8400c" d="M8 15h3v4H8z"/><path fill="#2c1015" d="M8 16h1v1H8zM10 16h1v1h-1z"/><path fill="#ffe27a" d="M17 9h2v2h-2zM28 15h2v2h-2zM33 15h2v2h-2z"/></svg>
+      <path d="M360 372h14v14h14v14h-14v14h-14v-14h-14v-14h14z" fill="#2c1015" stroke="#2c1015" stroke-width="3" stroke-linejoin="round"/><circle cx="367" cy="444" r="14" fill="#2c1015"/>
+      <g fill="#ffc531"><circle cx="599" cy="378" r="8"/><circle cx="599" cy="408" r="8"/><circle cx="584" cy="393" r="8"/><circle cx="614" cy="393" r="8"/></g><circle cx="598" cy="444" r="14" fill="#2c1015"/>
+    </g>
+  </svg>
+</div></div></header>
+
+<main>
+<style>
+#reclaw{background:var(--tea);color:#fff;padding-block:clamp(64px,8vw,110px)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:44px}
+.lead p{font-size:19px}.lead h2+p{margin-top:16px}
+#reclaw .btn{background:var(--yellow);color:var(--ink)}#reclaw .btn.alt{background:none;color:#fff}
+.pics{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
+figure{margin:0;display:flex;flex-direction:column}figure img{display:block;width:100%;flex:1;height:0;min-height:100%;object-fit:cover;border-radius:6px}
+figure .ph{flex:1;position:relative}figure .ph img{position:static;height:100%}
+figcaption{padding-top:8px;font-size:15px}
+.pics .a{display:grid;gap:20px}.pics .a .ph{aspect-ratio:1.8}.pics .b .ph img{position:absolute;inset:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;margin-top:56px}
+.two h3{margin-bottom:14px}ul{margin:0;padding-left:1.1em}li{margin-bottom:8px;max-width:60ch}
+dl{margin:0}dl div{display:grid;grid-template-columns:11em 1fr;gap:0 16px;padding:10px 0;border-top:1px solid #ffffff55}dt{font-weight:650}dd{margin:0}
+.note{margin-top:44px;padding:20px 24px;background:#5c130a;border-radius:6px;max-width:none}
+@media(max-width:800px){.lead,.pics,.two{grid-template-columns:minmax(0,1fr)}.pics .b .ph{aspect-ratio:.8}dl div{grid-template-columns:1fr}}
+</style>
+<section id="reclaw"><div class="in">
+  <div class="lead">
+    <div><h2>ReClaw</h2><p><span class="t" lang="pl">Nieoficjalny, fanowski silnik gry Claw z 1997 roku, znanej też jako Kapitan Pazur. Działa na czterech konsolach, na każdej w 60 klatkach na sekundę.</span><span class="t" lang="en">An unofficial, fan-made engine for the 1997 platformer Claw, also known as Captain Claw. It runs on four consoles, at 60 frames per second on each.</span></p></div>
+    <div class="row"><a class="btn" href="https://github.com/eHerbaciarz/reclaw-engine/releases"><span class="t" lang="pl">Pobierz wersję alfa</span><span class="t" lang="en">Download the alpha</span></a><a class="btn alt" href="https://github.com/eHerbaciarz/reclaw-engine"><span class="t" lang="pl">Kod na GitHubie</span><span class="t" lang="en">Code on GitHub</span></a></div>
+  </div>
+  <div class="pics">
+    <div class="a">
+      <figure><div class="ph"><img src="img/switch-main-menu.jpg" width="1200" height="623" alt="ReClaw na Nintendo Switch OLED: polskie menu główne" data-en="ReClaw on the Nintendo Switch OLED: the Polish main menu"></div><figcaption><span class="t" lang="pl">Switch OLED, menu polskiego wydania</span><span class="t" lang="en">Switch OLED, the Polish release’s menu</span></figcaption></figure>
+      <figure><div class="ph"><img src="img/vita-intro-movie.jpg" width="1200" height="668" loading="lazy" alt="ReClaw na PS Vita: film wprowadzający" data-en="ReClaw on the PS Vita: the intro movie"></div><figcaption><span class="t" lang="pl">PS Vita, filmy z gry też działają</span><span class="t" lang="en">PS Vita, the game’s movies play too</span></figcaption></figure>
+    </div>
+    <figure class="b"><div class="ph"><img src="img/3ds-gameplay.jpg" width="835" height="1100" loading="lazy" alt="ReClaw na New Nintendo 3DS: La Roca na górnym ekranie, wynik, życie i broń na dolnym" data-en="ReClaw on the New Nintendo 3DS: La Roca on the upper screen, score, health and weapons on the lower one"></div><figcaption><span class="t" lang="pl">New 3DS, stan gracza na dolnym ekranie</span><span class="t" lang="en">New 3DS, player status on the lower screen</span></figcaption></figure>
+  </div>
+  <div class="two">
+    <div><h3><span class="t" lang="pl">Co dodaje</span><span class="t" lang="en">What it adds</span></h3>
+      <ul class="t" lang="pl"><li>Panorama 16:9 albo klasyczne 4:3</li><li>Oddalanie widoku w czterech krokach</li><li>Mapa poziomu z pomieszczeniami i skarbami</li><li>Wygładzanie i efekt CRT</li><li>Tryb 3D i drugi ekran na New 3DS</li><li>Menu dotykowe na Switchu i Vicie</li><li>Polski i angielski, zmieniane w menu</li></ul>
+      <ul class="t" lang="en"><li>Widescreen 16:9 or the classic 4:3</li><li>Zoom out in four steps</li><li>A level map with rooms and treasures</li><li>Smoothing and a CRT effect</li><li>3D mode and a second screen on the New 3DS</li><li>Touch menus on the Switch and Vita</li><li>Polish and English, switched in the menu</li></ul></div>
+    <div><h3><span class="t" lang="pl">Na czym przetestowane</span><span class="t" lang="en">What it was tested on</span></h3>
+      <dl><div><dt>Switch OLED</dt><dd>Firmware 23.0.1, Atmosphère 1.12.1</dd></div><div><dt>PS Vita</dt><dd>Firmware 3.65, HENkaku Ensō</dd></div><div><dt>New 3DS</dt><dd><span class="t" lang="pl">Luma3DS, wyższe taktowanie i L2</span><span class="t" lang="en">Luma3DS, higher clock and L2 cache</span></dd></div><div><dt>PS3 Slim</dt><dd>Evilnat CFW 4.93</dd></div></dl></div>
+  </div>
+  <p class="note"><span class="t" lang="pl"><b>Zanim zagrasz:</b> potrzebujesz pliku CLAW.REZ z własnej kopii gry, ReClaw nie zawiera jej danych. To wersja alfa: poziom 14 jeszcze nie działa, a część bossów jest uproszczona. Na starym 3DS i 2DS nie była testowana.</span><span class="t" lang="en"><b>Before you play:</b> you need CLAW.REZ from your own copy of the game, as ReClaw contains no game data. This is an alpha: level 14 doesn’t work yet and some bosses are simplified. It hasn’t been tested on the old 3DS or 2DS.</span></p>
+</div></section>
+
+<style>
+#herbata{padding-block:clamp(64px,8vw,100px)}#herbata .lead{margin-block:0;align-items:center}
+footer{background:var(--ink);color:#fff;padding-block:48px;font-size:15px}
+footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
+@media(max-width:800px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="herbata"><div class="in lead">
+  <div><h2><span class="t" lang="pl">Postaw mi herbatę</span><span class="t" lang="en">Buy me a tea</span></h2><p><span class="t" lang="pl">Wszystko tutaj jest i zostanie darmowe. Jeśli któryś projekt sprawił Ci radość, możesz wesprzeć mnie jednorazowo, bez subskrypcji.</span><span class="t" lang="en">Everything here is free and will stay free. If a project made your day, you can leave a one-time tip, with no subscription.</span></p></div>
+  <div class="row"><a class="btn" href="https://ko-fi.com/eherbaciarz">Ko-fi</a><a class="btn alt" href="https://suppi.pl/eherbaciarz">Suppi (BLIK)</a></div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p><span class="t" lang="pl">ReClaw bazuje na projektach</span><span class="t" lang="en">ReClaw builds on</span> <a href="https://github.com/pjasicek/OpenClaw">OpenClaw</a>, <a href="https://github.com/arthurboss/claw-web">claw-web</a> <span class="t" lang="pl">i</span><span class="t" lang="en">and</span> <a href="https://github.com/djmuted/ClawSwitch">ClawSwitch</a>. <span class="t" lang="pl">Kod na licencji GPL-3.0, powstaje z pomocą Claude.</span><span class="t" lang="en">The code is GPL-3.0 and made with the help of Claude.</span></p>
+  <p><span class="t" lang="pl">Projekty fanowskie, niepowiązane z wydawcami gier. „Claw” i „Captain Claw” to znaki towarowe ich właścicieli.</span><span class="t" lang="en">Fan projects, not affiliated with the games’ publishers. “Claw” and “Captain Claw” are trademarks of their owners.</span></p>
+</div></footer>
+
+<script>
+{
+  const root=document.documentElement,b=document.getElementById('lang'),imgs=[...document.querySelectorAll('img[data-en]')];
+  imgs.forEach(i=>i.dataset.pl=i.alt);
+  const set=l=>{root.dataset.l=root.lang=l;b.textContent=l==='en'?'PL':'EN';b.setAttribute('aria-label',l==='en'?'Przełącz na polski':'Switch to English');imgs.forEach(i=>i.alt=i.dataset[l])};
+  let l;try{l=localStorage.getItem('lang')}catch{}
+  set(l==='en'||l==='pl'?l:/^pl/i.test(navigator.language)?'pl':'en');
+  b.addEventListener('click',()=>{const n=root.lang==='en'?'pl':'en';set(n);try{localStorage.setItem('lang',n)}catch{}});
+}
+</script>
+</body>
+</html>
