@@ -147,7 +147,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:11em 1fr;gap:0 16px;paddin
 .cmp:focus-within{outline:3px solid var(--yellow);outline-offset:4px}
 .cmp b{position:absolute;bottom:12px;padding:3px 12px;border-radius:6px;background:var(--ink);pointer-events:none;font-weight:650}
 .cmp b.l{left:12px}.cmp b.r{right:12px}
-#filmy p{margin-top:16px;font-size:19px}#filmy p.sm{font-size:16px}
+#filmy p{margin-top:16px;font-size:19px}#filmy ul{margin-top:14px}#filmy li{margin-bottom:6px}#filmy p.sm{font-size:16px}
 .sc{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
 .sc button{padding:0;border:0;background:none;color:inherit;font:600 15px/1.3 Instrument,sans-serif;text-align:left;cursor:pointer}
 .sc img{display:block;width:100%;aspect-ratio:4/3;object-fit:fill;border-radius:5px;margin-bottom:8px}
@@ -163,15 +163,18 @@ dl{margin:0}dl div{display:grid;grid-template-columns:11em 1fr;gap:0 16px;paddin
     <input id="cmpx" type="range" min="0" max="100" step="0.1" value="50" aria-label="Przed / Po">
   </div>
   <div>
-    <h2><span class="t" lang="pl">Teraz: odnowione filmy</span><span class="t" lang="en">Now: restored movies</span></h2>
-    <p><span class="t" lang="pl">Filmy z wersji CD mają tylko 320×240. Odnowione wersje zrobiłem z DVD w rozdzielczości 704×544 i poprawiłem w nich kolory. Przesuń suwak, żeby porównać.</span><span class="t" lang="en">The CD version’s movies are only 320×240. I made the restored ones from the DVD at 704×544 and corrected their colours. Drag the slider to compare.</span></p>
-    <div class="sc" id="sc">
+    <h2><span class="t" lang="pl">Teraz: w pełni odnowione filmy</span><span class="t" lang="en">Now: fully restored cutscenes</span></h2>
+    <p><span class="t" lang="pl">Koniec z ziarnistym obrazem 320×240 z płyty CD. Każdy film został odnowiony z materiału DVD w rozdzielczości 704×544:</span><span class="t" lang="en">Say goodbye to grainy 320×240 CD video. Every cutscene has been restored from the 704×544 DVD master with:</span></p>
+    <ul class="t fl" lang="pl"><li>Poprawione kolory</li><li>Usunięty przeplot, więc ruch jest płynny</li><li>Lepszy dźwięk w każdym filmie</li><li>Wszystkie obsługiwane języki w jakości DVD: angielski (EN), niemiecki (DE), hiszpański (ES), japoński (JP), polski (PL), portugalski (PT), rosyjski (RU) i rosyjski piracki (RU-BOOTLEG)</li><li>Działają z ReClaw 0.2 i nowszym oraz z CrazyHook</li></ul>
+    <ul class="t fl" lang="en"><li>Corrected colour grading</li><li>Deinterlacing applied for smooth motion</li><li>Enhanced audio throughout every movie</li><li>All supported languages in DVD quality: English (EN), German (DE), Spanish (ES), Japanese (JP), Polish (PL), Portuguese (PT), Russian (RU), and Russian bootleg (RU-BOOTLEG)</li><li>Source-port compatibility: works with ReClaw 0.2+ and CrazyHook</li></ul>
+    <p><span class="t" lang="pl">Przesuń suwak, żeby zobaczyć różnicę.</span><span class="t" lang="en">Drag the slider to see the difference.</span></p>
+    
+<div class="sc" id="sc">
       <button type="button" data-s="claw" aria-pressed="true"><img src="img/film-claw-po.jpg" alt=""><span class="t" lang="pl">Kapitan Pazur</span><span class="t" lang="en">Captain Claw</span></button>
       <button type="button" data-s="port" aria-pressed="false"><img src="img/film-port-po.jpg" alt=""><span class="t" lang="pl">Port nocą</span><span class="t" lang="en">Harbour at night</span></button>
       <button type="button" data-s="kolory" data-l="Przed|Before" data-r="Po|After" aria-pressed="false"><img src="img/film-kolory-po.jpg" alt=""><span class="t" lang="pl">Kolory: na piasku</span><span class="t" lang="en">Colours: on the sand</span></button>
       <button type="button" data-s="kolory2" data-l="Przed|Before" data-r="Po|After" aria-pressed="false"><img src="img/film-kolory2-po.jpg" alt=""><span class="t" lang="pl">Kolory: kapitan</span><span class="t" lang="en">Colours: the captain</span></button>
     </div>
-    <p class="sm"><span class="t" lang="pl">Filmy odnowiłem sam. Odtworzy je ReClaw od wersji 0.2.</span><span class="t" lang="en">I restored the movies myself. ReClaw will play them from version 0.2.</span></p>
   </div>
 </div></section>
 
