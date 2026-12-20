@@ -135,6 +135,47 @@ dl{margin:0}dl div{display:grid;grid-template-columns:11em 1fr;gap:0 16px;paddin
 </div></section>
 
 <style>
+#filmy{background:var(--blue);color:#fff;padding-block:clamp(64px,8vw,110px)}
+#filmy .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px;align-items:center}
+.cmp{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:#000;--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.cmp .old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp input{position:absolute;inset:0 auto 0 -22px;width:calc(100% + 44px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp input::-webkit-slider-thumb{width:44px;height:100vh}.cmp input::-moz-range-thumb{width:44px;height:100vh}
+.cmp i{position:absolute;inset:0 auto 0 var(--x);width:4px;margin-left:-2px;background:var(--yellow);pointer-events:none}
+.cmp i svg{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px}
+.cmp:focus-within{outline:3px solid var(--yellow);outline-offset:4px}
+.cmp b{position:absolute;bottom:12px;padding:3px 12px;border-radius:6px;background:var(--ink);pointer-events:none;font-weight:650}
+.cmp b.l{left:12px}.cmp b.r{right:12px}
+#filmy p{margin-top:16px;font-size:19px}#filmy p.sm{font-size:16px}
+.sc{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.sc button{padding:0;border:0;background:none;color:inherit;font:600 15px/1.3 Instrument,sans-serif;text-align:left;cursor:pointer}
+.sc img{display:block;width:100%;aspect-ratio:4/3;object-fit:fill;border-radius:5px;margin-bottom:8px}
+.sc button:hover{text-decoration:underline}.sc [aria-pressed=true] img{box-shadow:0 0 0 4px var(--yellow)}
+@media(max-width:800px){#filmy .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.sc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="filmy"><div class="in">
+  <div class="cmp" id="cmp">
+    <img class="new" src="img/film-claw-po.jpg" width="704" height="544" alt="Kadr z odnowionego filmu" data-en="Frame from the restored movie">
+    <img class="old" src="img/film-claw-przed.jpg" width="704" height="544" alt="Ten sam kadr z filmu z wersji CD" data-en="The same frame from the CD version’s movie">
+    <b class="l" id="cl">CD</b><b class="r" id="cr">DVD</b>
+    <i><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#ffc531"/><path d="M20 17l-9 9 9 9M32 17l9 9-9 9" fill="none" stroke="#2c1015" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+    <input id="cmpx" type="range" min="0" max="100" step="0.1" value="50" aria-label="Przed / Po">
+  </div>
+  <div>
+    <h2><span class="t" lang="pl">Teraz: odnowione filmy</span><span class="t" lang="en">Now: restored movies</span></h2>
+    <p><span class="t" lang="pl">Filmy z wersji CD mają tylko 320×240. Odnowione wersje zrobiłem z DVD w rozdzielczości 704×544 i poprawiłem w nich kolory. Przesuń suwak, żeby porównać.</span><span class="t" lang="en">The CD version’s movies are only 320×240. I made the restored ones from the DVD at 704×544 and corrected their colours. Drag the slider to compare.</span></p>
+    <div class="sc" id="sc">
+      <button type="button" data-s="claw" aria-pressed="true"><img src="img/film-claw-po.jpg" alt=""><span class="t" lang="pl">Kapitan Pazur</span><span class="t" lang="en">Captain Claw</span></button>
+      <button type="button" data-s="port" aria-pressed="false"><img src="img/film-port-po.jpg" alt=""><span class="t" lang="pl">Port nocą</span><span class="t" lang="en">Harbour at night</span></button>
+      <button type="button" data-s="plaza" aria-pressed="false"><img src="img/film-plaza-po.jpg" alt=""><span class="t" lang="pl">Na piasku</span><span class="t" lang="en">On the sand</span></button>
+      <button type="button" data-s="kolory" data-l="Przed|Before" data-r="Po|After" aria-pressed="false"><img src="img/film-kolory-po.jpg" alt=""><span class="t" lang="pl">Poprawione kolory</span><span class="t" lang="en">Corrected colours</span></button>
+    </div>
+    <p class="sm"><span class="t" lang="pl">Filmy odnowiłem sam. Odtworzy je ReClaw od wersji 0.2.</span><span class="t" lang="en">I restored the movies myself. ReClaw will play them from version 0.2.</span></p>
+  </div>
+</div></section>
+
+<style>
 #herbata{padding-block:clamp(64px,8vw,100px)}#herbata .lead{margin-block:0;align-items:center}
 footer{background:var(--ink);color:#fff;padding-block:48px;font-size:15px}
 footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
@@ -158,7 +199,15 @@ footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
   const set=l=>{root.dataset.l=root.lang=l;b.textContent=l==='en'?'PL':'EN';b.setAttribute('aria-label',l==='en'?'Przełącz na polski':'Switch to English');imgs.forEach(i=>i.alt=i.dataset[l])};
   let l;try{l=localStorage.getItem('lang')}catch{}
   set(l==='en'||l==='pl'?l:/^pl/i.test(navigator.language)?'pl':'en');
-  b.addEventListener('click',()=>{const n=root.lang==='en'?'pl':'en';set(n);try{localStorage.setItem('lang',n)}catch{}});
+  b.addEventListener('click',()=>{const n=root.lang==='en'?'pl':'en';set(n);document.querySelector('#sc [aria-pressed=true]')?.click();try{localStorage.setItem('lang',n)}catch{}});
+  const cmp=document.getElementById('cmp'),rx=document.getElementById('cmpx'),sc=[...document.querySelectorAll('#sc button')];
+  const mv=()=>cmp.style.setProperty('--x',rx.value+'%');rx.addEventListener('input',mv);mv();
+  sc.forEach(k=>k.addEventListener('click',()=>{
+    sc.forEach(o=>o.setAttribute('aria-pressed',o===k));
+    cmp.querySelector('.new').src=`img/film-${k.dataset.s}-po.jpg`;cmp.querySelector('.old').src=`img/film-${k.dataset.s}-przed.jpg`;
+    const en=root.lang==='en',lb=(v,x)=>(v||x).split('|')[en?1:0];cl.textContent=lb(k.dataset.l,'CD|CD');cr.textContent=lb(k.dataset.r,'DVD|DVD');
+    rx.value=50;mv();
+  }));
 }
 </script>
 </body>
