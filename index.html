@@ -148,11 +148,11 @@ dl{margin:0}dl div{display:grid;grid-template-columns:11em 1fr;gap:0 16px;paddin
 .cmp b{position:absolute;bottom:12px;padding:3px 12px;border-radius:6px;background:var(--ink);pointer-events:none;font-weight:650}
 .cmp b.l{left:12px}.cmp b.r{right:12px}
 #filmy p{margin-top:16px;font-size:19px}#filmy p.sm{font-size:16px}
-.sc{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.sc{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
 .sc button{padding:0;border:0;background:none;color:inherit;font:600 15px/1.3 Instrument,sans-serif;text-align:left;cursor:pointer}
 .sc img{display:block;width:100%;aspect-ratio:4/3;object-fit:fill;border-radius:5px;margin-bottom:8px}
 .sc button:hover{text-decoration:underline}.sc [aria-pressed=true] img{box-shadow:0 0 0 4px var(--yellow)}
-@media(max-width:800px){#filmy .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.sc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){#filmy .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="filmy"><div class="in">
   <div class="cmp" id="cmp">
@@ -168,7 +168,6 @@ dl{margin:0}dl div{display:grid;grid-template-columns:11em 1fr;gap:0 16px;paddin
     <div class="sc" id="sc">
       <button type="button" data-s="claw" aria-pressed="true"><img src="img/film-claw-po.jpg" alt=""><span class="t" lang="pl">Kapitan Pazur</span><span class="t" lang="en">Captain Claw</span></button>
       <button type="button" data-s="port" aria-pressed="false"><img src="img/film-port-po.jpg" alt=""><span class="t" lang="pl">Port nocą</span><span class="t" lang="en">Harbour at night</span></button>
-      <button type="button" data-s="plaza" aria-pressed="false"><img src="img/film-plaza-po.jpg" alt=""><span class="t" lang="pl">Na piasku</span><span class="t" lang="en">On the sand</span></button>
       <button type="button" data-s="kolory" data-l="Przed|Before" data-r="Po|After" aria-pressed="false"><img src="img/film-kolory-po.jpg" alt=""><span class="t" lang="pl">Poprawione kolory</span><span class="t" lang="en">Corrected colours</span></button>
     </div>
     <p class="sm"><span class="t" lang="pl">Filmy odnowiłem sam. Odtworzy je ReClaw od wersji 0.2.</span><span class="t" lang="en">I restored the movies myself. ReClaw will play them from version 0.2.</span></p>
