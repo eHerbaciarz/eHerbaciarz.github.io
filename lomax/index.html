@@ -47,7 +47,7 @@ section{padding-block:clamp(60px,8vw,104px)}
 <body>
 <style>
 @media(min-width:761px){.hero nav{padding-block:6px}}.hero{position:relative;background:var(--violet);overflow:hidden}
-.logo{display:block;width:100%;height:clamp(39vw,100svh - 146px,56.25vw);object-fit:cover;object-position:50% 33%}
+.logo{display:block;width:100%;height:auto}@media(max-width:760px){.logo{aspect-ratio:1344/600;object-fit:cover;object-position:50% 35%}}
 .hero nav{position:relative;z-index:2;color:#fff;}.hero nav .me{font:800 25px "Sansita Swashed",serif}
 h1{margin:0;line-height:0}
 .ti{max-width:none;border-top:5px solid var(--gold);border-bottom:5px solid var(--gold)}
@@ -68,7 +68,7 @@ h1{margin:0;line-height:0}
     <details class="more-p" id="inne"><summary><span class="t" lang="pl">Inne projekty</span><span class="t" lang="en">Other projects</span></summary><div><a href="../index.html"><span class="t" lang="pl">Strona główna</span><span class="t" lang="en">Home page</span></a><a href="../reclaw/index.html">ReClaw</a><a href="../playlink/index.html">PlayLink Patcher</a></div></details>
   <button id="lang" type="button" aria-label="Switch to English">EN</button>
   </nav></div>
-  <h1><img class="logo" src="lomax-logo.webp" width="1344" height="756" alt="Lomax Plus"></h1>
+  <h1><picture><source media="(min-width:761px)" srcset="lomax-baner.webp" width="1754" height="542"><img class="logo" src="lomax-logo.webp" width="1344" height="756" alt="Lomax Plus"></picture></h1>
   <div class="in ti"><p><span class="t" lang="pl">Patch 16:9 dla Lomaksa (1996) — szeroki ekran, polska wersja i pełne wsparcie pada.</span><span class="t" lang="en">A 16:9 patch for Lomax (1996) — widescreen, a Polish version and full gamepad support.</span></p></div>
 </header>
 
