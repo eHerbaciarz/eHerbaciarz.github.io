@@ -225,7 +225,17 @@ footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
 <footer><div class="in">
   <p><span class="t" lang="pl">ReClaw bazuje na projektach</span><span class="t" lang="en">ReClaw builds on</span> <a href="https://github.com/pjasicek/OpenClaw">OpenClaw</a>, <a href="https://github.com/arthurboss/claw-web">claw-web</a> <span class="t" lang="pl">i</span><span class="t" lang="en">and</span> <a href="https://github.com/djmuted/ClawSwitch">ClawSwitch</a>. <span class="t" lang="pl">ReClaw jest na licencji GPL-3.0, PlayLink Patcher na MIT. Oba powstają z pomocą Claude.</span><span class="t" lang="en">ReClaw is GPL-3.0 and PlayLink Patcher is MIT. Both are made with the help of Claude.</span></p>
   <p><span class="t" lang="pl">Projekty fanowskie, niepowiązane z wydawcami gier. „Claw”, „Captain Claw”, PlayStation i PlayLink to znaki towarowe ich właścicieli.</span><span class="t" lang="en">Fan projects, not affiliated with the games’ publishers. “Claw”, “Captain Claw”, PlayStation and PlayLink are trademarks of their owners.</span></p>
-<p class="cnt" hidden style="grid-column:1/-1;max-width:none"><span class="t" lang="pl">Odwiedziny tej strony</span><span class="t" lang="en">Visits to this page</span> <img alt="Licznik odwiedzin" data-en="Visit counter" data-count="https://count.getloli.com/get/@herbaciarz-strona-glowna?theme=nixietube-1" style="display:inline-block;height:44px;width:auto;margin-left:12px;vertical-align:middle"></p>
+<style>
+.cnt{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-top:18px;font-size:18px}.cnt[hidden]{display:none}
+.cnt .d{display:flex}.cnt i{font-style:normal}
+/* cyfry na zawieszkach torebek z herbatą */
+.cnt b{position:relative;display:grid;place-items:center;width:42px;height:48px;padding-top:8px;background:var(--yellow);color:var(--tea);font:28px/1 Calistoga,Georgia,serif;clip-path:polygon(24% 0,76% 0,100% 20%,100% 100%,0 100%,0 20%)}
+.cnt b::before{content:"";position:absolute;top:5px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ink)}
+.cnt .d{gap:9px;padding-top:20px;background:linear-gradient(#fff,#fff) 0 6px/100% 3px no-repeat}
+.cnt i{position:relative;display:block}.cnt i::before{content:"";position:absolute;left:50%;top:-14px;height:20px;width:3px;margin-left:-1.5px;background:#fff;z-index:1}
+.cnt i:nth-child(odd){transform:rotate(-4deg)}.cnt i:nth-child(even){transform:rotate(3deg)}
+</style>
+<div class="cnt" id="cnt" data-n="herbaciarz-strona-glowna" hidden><span><span class="t" lang="pl">Tyle razy zaparzono tę stronę</span><span class="t" lang="en">Times this page has been brewed</span></span><span class="d" role="img"></span></div>
 </div></footer>
 
 <script>
@@ -244,9 +254,14 @@ footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
     const en=root.lang==='en',lb=(v,x)=>(v||x).split('|')[en?1:0];cl.textContent=lb(k.dataset.l,'CD|CD');cr.textContent=lb(k.dataset.r,'DVD|DVD');
     rx.value=50;mv();
   }));
-  // licznik odwiedzin: tylko na opublikowanej stronie, osobny dla każdej podstrony
-  const cn=document.querySelector('img[data-count]');
-  if(/\.github\.io$/.test(location.hostname)){cn.onload=()=>cn.parentNode.hidden=false;cn.src=cn.dataset.count}
+  // licznik odwiedzin: liczbę podaje count.getloli.com, cyfry rysuje ta strona; działa tylko po opublikowaniu
+  const cn=document.getElementById('cnt');
+  if(/\.github\.io$/.test(location.hostname))fetch('https://count.getloli.com/record/@'+cn.dataset.n).then(r=>r.json()).then(({num})=>{
+    if(!Number.isInteger(num))return;
+    const d=cn.querySelector('.d');d.setAttribute('aria-label',num);
+    for(const c of String(num).padStart(5,'0')){const i=document.createElement('i'),b=document.createElement('b');b.textContent=c;i.append(b);d.append(i)}
+    cn.hidden=false;
+  }).catch(()=>{});
 }
 </script>
 </body>

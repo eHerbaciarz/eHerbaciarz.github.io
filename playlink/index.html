@@ -170,7 +170,15 @@ footer{background:var(--ink);color:#fff;padding-block:44px;font-size:16px}footer
 <div class="row"><a class="btn" href="https://ko-fi.com/eherbaciarz">Ko-fi</a><a class="btn" href="https://suppi.pl/eherbaciarz">Suppi (BLIK)</a></div></div></section>
 </main>
 <footer><div class="in"><p><span class="t" lang="pl">Licencja MIT. Powstaje z pomocą Claude.</span><span class="t" lang="en">MIT licence. Made with the help of Claude.</span> <a href="../index.html"><span class="t" lang="pl">Moje inne projekty</span><span class="t" lang="en">My other projects</span></a></p>
-<p><span class="t" lang="pl">Projekt niezależny, niepowiązany z Sony Interactive Entertainment ani twórcami gier. PlayStation i PlayLink to znaki towarowe ich właścicieli.</span><span class="t" lang="en">An independent project, not affiliated with Sony Interactive Entertainment or the game developers. PlayStation and PlayLink are trademarks of their owners.</span> <a href="#top"><span class="t" lang="pl">Na górę</span><span class="t" lang="en">Back to top</span></a></p><p class="cnt" hidden style="grid-column:1/-1;max-width:none"><span class="t" lang="pl">Odwiedziny tej strony</span><span class="t" lang="en">Visits to this page</span> <img alt="Licznik odwiedzin" data-en="Visit counter" data-count="https://count.getloli.com/get/@herbaciarz-playlink?theme=nixietube-1" style="display:inline-block;height:44px;width:auto;margin-left:12px;vertical-align:middle"></p>
+<p><span class="t" lang="pl">Projekt niezależny, niepowiązany z Sony Interactive Entertainment ani twórcami gier. PlayStation i PlayLink to znaki towarowe ich właścicieli.</span><span class="t" lang="en">An independent project, not affiliated with Sony Interactive Entertainment or the game developers. PlayStation and PlayLink are trademarks of their owners.</span> <a href="#top"><span class="t" lang="pl">Na górę</span><span class="t" lang="en">Back to top</span></a></p><style>
+.cnt{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-top:18px;font-size:18px}.cnt[hidden]{display:none}
+.cnt .d{display:flex}.cnt i{font-style:normal}
+/* cyfry na kolorowych polach odpowiedzi, jak na tablicy wyników */
+.cnt .d{gap:7px;padding:9px;background:#170b3a;border:4px solid #fff;border-radius:16px}
+.cnt b{display:grid;place-items:center;width:42px;height:50px;border-radius:9px;color:#fff;font:27px/1 "Titan One",Impact,sans-serif;background:var(--red)}
+.cnt i:nth-child(4n+2) b{background:var(--blue)}.cnt i:nth-child(4n+3) b{background:var(--yellow);color:var(--ink)}.cnt i:nth-child(4n) b{background:var(--green)}
+</style>
+<div class="cnt" id="cnt" data-n="herbaciarz-playlink" hidden><span><span class="t" lang="pl">Wynik: odwiedziny tej strony</span><span class="t" lang="en">Score: visits to this page</span></span><span class="d" role="img"></span></div>
 </div></footer>
 <script>
 {
@@ -185,9 +193,14 @@ footer{background:var(--ink);color:#fff;padding-block:44px;font-size:16px}footer
     bs.forEach((o,j)=>o.setAttribute('aria-pressed',j+1===n));q.forEach(d=>d.hidden=+d.dataset.a!==n);s.classList.toggle('ok',n>0)}));
   const u=navigator.userAgent,os=/Android/.test(u)?'and':/Windows/.test(u)?'win':/Linux/.test(u)?'lin':'',c=os&&document.querySelector(`[data-os=${os}]`);
   if(c)c.classList.add('you');
-  // licznik odwiedzin: tylko na opublikowanej stronie, osobny dla każdej podstrony
-  const cn=document.querySelector('img[data-count]');
-  if(/\.github\.io$/.test(location.hostname)){cn.onload=()=>cn.parentNode.hidden=false;cn.src=cn.dataset.count}
+  // licznik odwiedzin: liczbę podaje count.getloli.com, cyfry rysuje ta strona; działa tylko po opublikowaniu
+  const cn=document.getElementById('cnt');
+  if(/\.github\.io$/.test(location.hostname))fetch('https://count.getloli.com/record/@'+cn.dataset.n).then(r=>r.json()).then(({num})=>{
+    if(!Number.isInteger(num))return;
+    const d=cn.querySelector('.d');d.setAttribute('aria-label',num);
+    for(const c of String(num).padStart(5,'0')){const i=document.createElement('i'),b=document.createElement('b');b.textContent=c;i.append(b);d.append(i)}
+    cn.hidden=false;
+  }).catch(()=>{});
 }
 </script>
 </body></html>

@@ -223,7 +223,15 @@ footer{background:var(--ink);color:#fff;padding-block:44px;font-size:17px}footer
 <footer><div class="in">
 <p><span class="t" lang="pl">ReClaw bazuje na projektach</span><span class="t" lang="en">ReClaw builds on</span> <a href="https://github.com/pjasicek/OpenClaw">OpenClaw</a>, <a href="https://github.com/arthurboss/claw-web">claw-web</a> <span class="t" lang="pl">i</span><span class="t" lang="en">and</span> <a href="https://github.com/djmuted/ClawSwitch">ClawSwitch</a>. <span class="t" lang="pl">Licencja GPL-3.0. Powstaje z pomocą Claude.</span><span class="t" lang="en">GPL-3.0 licence. Made with the help of Claude.</span></p>
 <p><span class="t" lang="pl">Projekt fanowski, niepowiązany z Monolith Productions ani Warner Bros. „Claw” i „Captain Claw” to ich znaki towarowe.</span><span class="t" lang="en">A fan project, not affiliated with Monolith Productions or Warner Bros. “Claw” and “Captain Claw” are their trademarks.</span> <a href="#top"><span class="t" lang="pl">Na górę</span><span class="t" lang="en">Back to top</span></a></p>
-<p class="cnt" hidden style="grid-column:1/-1;max-width:none"><span class="t" lang="pl">Odwiedziny tej strony</span><span class="t" lang="en">Visits to this page</span> <img alt="Licznik odwiedzin" data-en="Visit counter" data-count="https://count.getloli.com/get/@herbaciarz-reclaw?theme=nixietube-1" style="display:inline-block;height:44px;width:auto;margin-left:12px;vertical-align:middle"></p>
+<style>
+.cnt{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-top:18px;font-size:18px}.cnt[hidden]{display:none}
+.cnt .d{display:flex}.cnt i{font-style:normal}
+/* cyfry na złotych dublonach */
+.cnt b{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff3b8,#ffd25e 38%,#d9922a 100%);border:3px solid #7a2c08;box-shadow:inset 0 0 0 3px #ffe48a,inset 0 0 0 5px #b8640f;color:#5c1006;font:900 31px/1 "Grenze Gotisch",Georgia,serif;font-variant-numeric:lining-nums;text-shadow:0 1px 0 #ffeeb0}
+.cnt i{margin-left:-5px}.cnt i:first-child{margin-left:0}
+.cnt i:nth-child(odd){transform:translateY(-3px) rotate(-7deg)}.cnt i:nth-child(even){transform:translateY(3px) rotate(6deg)}
+</style>
+<div class="cnt" id="cnt" data-n="herbaciarz-reclaw" hidden><span><span class="t" lang="pl">Tylu piratów weszło na pokład</span><span class="t" lang="en">Pirates who have come aboard</span></span><span class="d" role="img"></span></div>
 </div></footer>
 <script>
 {
@@ -234,9 +242,14 @@ footer{background:var(--ink);color:#fff;padding-block:44px;font-size:17px}footer
   set(l==='en'||l==='pl'?l:/^pl/i.test(navigator.language)?'pl':'en');
   b.addEventListener('click',()=>{const n=root.lang==='en'?'pl':'en';set(n);try{localStorage.setItem('lang',n)}catch{}});
   const c=document.getElementById('cmp'),x=document.getElementById('cmpx'),m=()=>c.style.setProperty('--x',x.value+'%');x.addEventListener('input',m);m();
-  // licznik odwiedzin: tylko na opublikowanej stronie, osobny dla każdej podstrony
-  const cn=document.querySelector('img[data-count]');
-  if(/\.github\.io$/.test(location.hostname)){cn.onload=()=>cn.parentNode.hidden=false;cn.src=cn.dataset.count}
+  // licznik odwiedzin: liczbę podaje count.getloli.com, cyfry rysuje ta strona; działa tylko po opublikowaniu
+  const cn=document.getElementById('cnt');
+  if(/\.github\.io$/.test(location.hostname))fetch('https://count.getloli.com/record/@'+cn.dataset.n).then(r=>r.json()).then(({num})=>{
+    if(!Number.isInteger(num))return;
+    const d=cn.querySelector('.d');d.setAttribute('aria-label',num);
+    for(const c of String(num).padStart(5,'0')){const i=document.createElement('i'),b=document.createElement('b');b.textContent=c;i.append(b);d.append(i)}
+    cn.hidden=false;
+  }).catch(()=>{});
 }
 </script>
 </body></html>
