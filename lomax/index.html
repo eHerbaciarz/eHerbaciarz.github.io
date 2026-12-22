@@ -37,6 +37,8 @@ html:not([data-l=en]) [lang=en].t,html[data-l=en] [lang=pl].t{display:none}
 body{margin:0;background:var(--violet);color:var(--ink);font:18px/1.6 "Trebuchet MS",Andika,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Sansita Swashed",Georgia,serif;font-weight:800;line-height:1.05;text-wrap:balance}
 h2{font-size:clamp(42px,5.4vw,68px)}h3{font-size:27px}
+/* kursor w kolorach logo; nad tym, co klikalne, kolory się odwracają */
+@media(pointer:fine){html{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3Cpath d='M5 5 33 17 21 21.6 15.6 33.5z' fill='%234B238A' stroke='%23E5B83B' stroke-width='3.4'/%3E%3C/svg%3E") 4 4,auto}a,button,summary{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3Cpath d='M5 5 33 17 21 21.6 15.6 33.5z' stroke='%23E5B83B' stroke-width='6.5'/%3E%3Cpath d='M5 5 33 17 21 21.6 15.6 33.5z' fill='%23E5B83B' stroke='%234B238A' stroke-width='3.4'/%3E%3C/svg%3E") 4 4,pointer!important}}
 /* litery jak w logo: fiolet w złotej obwódce */
 h2,.dy{color:var(--violet);-webkit-text-stroke:.17em var(--gold);paint-order:stroke fill;filter:drop-shadow(0 3px 0 #a8741c);letter-spacing:.015em;padding-left:.06em}
 section{padding-block:clamp(60px,8vw,104px)}
