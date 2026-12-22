@@ -98,6 +98,15 @@ dl.f div{display:flex;justify-content:space-between;gap:20px;padding:12px 0}dl.f
 .wd+p{margin:0 auto 52px;font-size:19px}
 .wd.eq{grid-template-columns:1fr 1fr;margin-top:22px}.wd.eq figcaption{font:inherit}.wd.eq b{display:block;font:800 24px/1.2 "Sansita Swashed",serif;margin-bottom:4px}.dy{font-size:clamp(32px,3.6vw,44px)}
 @media(max-width:640px){.wd,.wd.eq{grid-template-columns:minmax(0,1fr)}.wd:not(.eq) figure:first-child img{width:75.5%}}
+.cmp{position:relative;max-width:848px;margin:22px auto 0;aspect-ratio:848/480;overflow:hidden;border:5px solid var(--violet);border-radius:10px;box-sizing:content-box;--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%}.cmp .old{clip-path:inset(0 calc(100% - var(--x)) 0 0);image-rendering:pixelated}
+.cmp input{position:absolute;inset:0 auto 0 -22px;width:calc(100% + 44px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp i{position:absolute;inset:0 auto 0 var(--x);width:6px;margin-left:-3px;background:var(--gold);pointer-events:none}
+.cmp i::after{content:"";box-sizing:border-box;position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;border:5px solid var(--violet);background:linear-gradient(var(--violet),var(--violet)) 11px 50%/4px 16px no-repeat,linear-gradient(var(--violet),var(--violet)) 19px 50%/4px 16px no-repeat,var(--gold)}
+.cmp:focus-within{outline:4px solid var(--gold);outline-offset:2px}
+.cmp b{position:absolute;bottom:0;left:0;padding:5px 16px;background:var(--violet);color:var(--milk);border-radius:0 10px 0 0;pointer-events:none}.cmp .r{left:auto;right:0;border-radius:10px 0 0 0}
+@media(max-width:640px){.cmp{aspect-ratio:1}.cmp img{object-fit:cover;object-position:38% 50%}}
+.cmp+p{margin:20px auto 60px}
 .fe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 48px}.fe h3{margin-bottom:8px;color:var(--violet)}.wd b{color:var(--violet)}
 @media(max-width:900px){.fe{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.fe{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -108,6 +117,9 @@ dl.f div{display:flex;justify-content:space-between;gap:20px;padding:12px 0}dl.f
     <figure><img src="lomax-16-9.png" width="1272" height="720" loading="lazy" alt="Ta sama klatka w 16:9: po prawej widać skaczącego przeciwnika" data-en="The same frame in 16:9: a leaping enemy is visible on the right"><figcaption>16:9</figcaption></figure>
   </div>
   <p><span class="t" lang="pl">To ta sama klatka gry. Panorama dokłada widok po bokach, zamiast rozciągać obraz, więc przeciwnika widać, zanim zaskoczy Cię zza krawędzi. Do 4:3 wrócisz w każdej chwili.</span><span class="t" lang="en">This is the same frame of the game. Widescreen adds view on both sides instead of stretching the picture, so you see the enemy before it surprises you from off screen. You can go back to 4:3 at any time.</span></p>
+  <h3 class="dy"><span class="t" lang="pl">Ostre piksele albo wygładzanie</span><span class="t" lang="en">Sharp pixels or smoothing</span></h3>
+  <div class="cmp" id="cmp"><img src="lomax-gladko.webp" width="848" height="480" loading="lazy" alt="Zbliżenie klatki z włączonym wygładzaniem" data-en="A close-up of a frame with smoothing on"><img class="old" src="lomax-piksele.webp" width="848" height="480" loading="lazy" alt="To samo zbliżenie w oryginale, z ostrymi pikselami" data-en="The same close-up in the original, with sharp pixels"><b><span class="t" lang="pl">Oryginał</span><span class="t" lang="en">Original</span></b><b class="r"><span class="t" lang="pl">Wygładzanie</span><span class="t" lang="en">Smoothing</span></b><i></i><input id="cmpx" type="range" min="0" max="100" step=".1" value="50" aria-label="Oryginał / Original – Wygładzanie / Smoothing"></div>
+  <p><span class="t" lang="pl">Przesuń suwak, żeby porównać. Wygładzanie włączysz w menu, w dziale Grafika.</span><span class="t" lang="en">Drag the slider to compare. You turn smoothing on in the menu, under Graphics.</span></p>
   <h3 class="dy"><span class="t" lang="pl">Dymki, które da się przeczytać</span><span class="t" lang="en">Speech bubbles you can actually read</span></h3>
   <div class="wd eq" style="margin-bottom:60px">
     <figure><img src="dymek-stary.png" width="960" height="540" loading="lazy" alt="Stare okienko dialogu: szare tło, nachodzące na siebie linie, tekst bez polskich znaków" data-en="The old dialog box: grey background, overlapping lines, no Polish letters"><figcaption><b><span class="t" lang="pl">Przedtem</span><span class="t" lang="en">Before</span></b><span class="t" lang="pl">Szare tło, linie nachodzą na siebie, a „CZEŚĆ” to „CZESC”.</span><span class="t" lang="en">A grey background, overlapping lines and Polish text without its accents.</span></figcaption></figure>
@@ -192,6 +204,8 @@ footer{padding-block:36px;font-size:17px;color:var(--milk);border-top:5px solid 
   const mp=document.getElementById('inne');
   document.addEventListener('click',e=>{if(!mp.contains(e.target))mp.open=false});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mp.open){mp.open=false;mp.querySelector('summary').focus()}});
+  // suwak porównania
+  const cx=document.getElementById('cmpx'),cs=()=>document.getElementById('cmp').style.setProperty('--x',cx.value+'%');cx.addEventListener('input',cs);cs();
   // licznik odwiedzin: liczbę podaje count.getloli.com, cyfry rysuje ta strona; działa tylko po opublikowaniu
   const cn=document.getElementById('cnt');
   if(/\.github\.io$/.test(location.hostname))fetch('https://count.getloli.com/record/@'+cn.dataset.n).then(r=>r.json()).then(({num})=>{
