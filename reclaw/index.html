@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReClaw: Kapitan Pazur na konsolach</title>
+<meta name="description" content="ReClaw to darmowy, fanowski silnik gry Claw (Kapitan Pazur, 1997) na Nintendo Switch, PS Vitę, 3DS, PS3 i Windows.">
+<meta property="og:title" content="ReClaw"><meta property="og:description" content="Kapitan Pazur na Switchu, Vicie, 3DS, PS3 i Windowsie.">
+<meta property="og:image" content="https://eherbaciarz.github.io/reclaw/og.jpg">
+<meta name="theme-color" content="#7d1a07"><link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:"Grenze Gotisch";font-weight:100 900;src:url(../fonts/grenze-gotisch-latin-ext-wght-normal.woff2);font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Grenze Gotisch";font-weight:100 900;src:url(../fonts/grenze-gotisch-latin-wght-normal.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(../fonts/alegreya-sans-latin-ext-400-normal.woff2);font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Alegreya Sans";font-weight:400;src:url(../fonts/alegreya-sans-latin-400-normal.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Alegreya Sans";font-weight:800;src:url(../fonts/alegreya-sans-latin-ext-800-normal.woff2);font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Alegreya Sans";font-weight:800;src:url(../fonts/alegreya-sans-latin-800-normal.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+p,ul,ol,dl,h1,h2,h3,figure{margin:0}p{max-width:64ch}a{color:inherit;text-underline-offset:.2em}
+ul,ol{padding-left:1.15em}img{display:block;max-width:100%;height:auto}code{font:inherit;font-weight:700;overflow-wrap:anywhere}
+.in{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:12px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}nav a:hover{text-decoration:underline}
+nav .me{margin-right:auto}
+nav button{min-width:44px;min-height:44px;border:2px solid currentColor;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:700;padding:0 12px;cursor:pointer}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:14px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:1.3em}details[open] summary::after{content:"–"}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html:not([data-l=en]) [lang=en].t,html[data-l=en] [lang=pl].t{display:none}
+@media(max-width:760px){nav .me{flex:1 0 100%}nav{position:relative;padding-right:0}nav button{position:absolute;right:0;top:12px}nav{gap:0 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--ink:#1f0b06;--map:#e8b654;--gold:#ffd25e;--navy:#14294f;--red:#a42a09}
+body{margin:0;background:var(--map);color:var(--ink);font:19px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;font-weight:800;line-height:1;text-wrap:balance}
+h2{font-size:clamp(46px,6vw,76px)}h3{font-size:34px}
+section{padding-block:clamp(60px,8vw,110px)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:6px 22px;background:var(--gold);color:var(--ink);font-weight:800;text-decoration:none;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%,9px 50%);padding-inline:28px}
+.btn:hover{text-decoration:underline}.btn.d{background:var(--ink);color:var(--gold)}
+.map{background:var(--map) url(map.png) 0 0/384px;image-rendering:pixelated}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;background:#a42a09 url(ember.png) center/cover;image-rendering:pixelated;color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#3a0a04e0,#3a0a0499 45%,#3a0a0400 75%)}
+.hero .in{position:relative;z-index:1}
+.hero nav .me{font:800 27px "Grenze Gotisch",serif;color:var(--gold)}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 56px;align-items:center;padding:20px 0 210px}
+h1{font-size:clamp(92px,14.5vw,196px);font-weight:900;line-height:.8;color:var(--gold);text-shadow:0 3px 0 #b8640f,0 6px 0 #7a2c08,0 9px 0 #2a0804}
+.top p{font-size:clamp(20px,1.9vw,24px);line-height:1.45;margin:34px 0 26px;max-width:36ch}
+.top small{display:block;margin-top:18px;font-size:17px}
+.paw{transform:rotate(4deg);clip-path:polygon(2% 4%,12% 1%,24% 3%,38% 0,52% 2%,66% 0,80% 3%,97% 1%,99% 14%,97% 30%,100% 46%,98% 62%,100% 80%,97% 98%,84% 97%,70% 100%,55% 97%,41% 100%,26% 97%,12% 99%,1% 96%,3% 80%,0 63%,2% 47%,0 30%,3% 16%)}
+.paw img{width:100%;image-rendering:pixelated}
+.cuts{position:absolute;left:0;bottom:-1px;width:100%;height:250px}
+@media(max-width:800px){.top{grid-template-columns:minmax(0,1fr);padding-bottom:150px}.paw{max-width:320px;margin:10px auto}.cuts{height:170px}}
+</style>
+<header class="hero" id="top"><div class="in">
+<nav>
+  <a class="me" href="../index.html">Herbaciarz</a>
+  <a href="#gra"><span class="t" lang="pl">O grze</span><span class="t" lang="en">The game</span></a><a href="#pobierz"><span class="t" lang="pl">Pobierz</span><span class="t" lang="en">Download</span></a><a href="#start"><span class="t" lang="pl">Jak zagrać</span><span class="t" lang="en">How to play</span></a><a href="#faq">FAQ</a>
+  <a href="https://github.com/eHerbaciarz/reclaw-engine">GitHub</a><a href="#herbata"><span class="t" lang="pl">Wsparcie</span><span class="t" lang="en">Support</span></a>
+  <button id="lang" type="button" aria-label="Switch to English">EN</button>
+</nav>
+<div class="top">
+  <div><h1>ReClaw</h1>
+  <p><span class="t" lang="pl">Kapitan Pazur znów wypływa. Fanowski silnik gry Claw z 1997 roku na Switcha, PS Vitę, 3DS, PS3 i Windowsa.</span><span class="t" lang="en">Captain Claw sails again. A fan-made engine for the 1997 game Claw on the Switch, PS Vita, 3DS, PS3 and Windows.</span></p>
+  <div class="row"><a class="btn" href="#pobierz"><span class="t" lang="pl">Pobierz za darmo</span><span class="t" lang="en">Download for free</span></a></div>
+  <small><span class="t" lang="pl">Najnowsza wersja: 0.2 alfa z 20 grudnia 2026</span><span class="t" lang="en">Latest version: 0.2 alpha, 20 December 2026</span></small></div>
+  <div class="paw"><img src="pazur.webp" width="712" height="712" alt="Szara łapa z czarnymi pazurami na mapie skarbów, ikona ReClaw" data-en="A grey paw with black claws on a treasure map, the ReClaw icon"></div>
+</div></div>
+<svg class="cuts" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true">
+  <defs><pattern id="mp" width="384" height="384" patternUnits="userSpaceOnUse"><image href="map.png" width="384" height="384" style="image-rendering:pixelated"/></pattern></defs>
+  <g fill="#2a0804"><path d="M1250 6C1010 40 640 96 300 250H470C760 130 1050 60 1250 6z"/><path d="M1405 30C1160 70 850 130 590 250H765C980 150 1210 84 1405 30z"/><path d="M1440 92C1280 120 1050 170 880 250H1060C1200 180 1330 130 1440 100z"/></g>
+  <g fill="url(#mp)"><path d="M1180 32C960 74 640 120 340 250H456C740 134 990 74 1180 32z"/><path d="M1340 56C1140 92 860 146 628 250H750C960 156 1170 98 1340 56z"/><path d="M1440 108C1300 134 1080 180 916 250H1044C1180 186 1330 136 1440 112z"/></g>
+</svg>
+</header>
+
+<main>
+<style>
+#gra .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px 72px;align-items:start}
+#gra p{margin-top:20px;font-size:21px}
+dl.f div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:2px dashed #1f0b0666}
+dl.f dd{margin:0;font-weight:800;text-align:right}
+@media(max-width:800px){#gra .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="map" id="gra"><div class="in">
+  <div><h2><span class="t" lang="pl">Kot, amulet i mnóstwo skarbów</span><span class="t" lang="en">A cat, an amulet and a lot of treasure</span></h2>
+  <p><span class="t" lang="pl">Kapitan Nathaniel Claw to najbardziej poszukiwany pirat siedmiu mórz. Zamknięty w więzieniu La Roca znajduje kawałek mapy, która prowadzi do Amuletu Dziewięciu Żyć. Ucieka więc z celi i rusza po resztę mapy oraz dziewięć klejnotów.</span><span class="t" lang="en">Captain Nathaniel Claw is the most wanted pirate on the seven seas. Locked up in the prison of La Roca, he finds a scrap of a map that leads to the Amulet of Nine Lives. So he breaks out and goes after the rest of the map and nine gems.</span></p>
+  <p><span class="t" lang="pl">To jedna z moich ulubionych gier z dzieciństwa, i przy tym diabelnie trudna. Brakowało mi jej w wersji przenośnej, więc zrobiłem ReClaw.</span><span class="t" lang="en">It is one of my favourite childhood games, and a devilishly hard one. I missed being able to play it on the go, so I made ReClaw.</span></p></div>
+  <dl class="f">
+    <div><dt><span class="t" lang="pl">Rok</span><span class="t" lang="en">Year</span></dt><dd>1997</dd></div><div><dt>Studio</dt><dd>Monolith Productions</dd></div>
+    <div><dt><span class="t" lang="pl">Gatunek</span><span class="t" lang="en">Genre</span></dt><dd><span class="t" lang="pl">Platformówka 2D</span><span class="t" lang="en">2D platformer</span></dd></div><div><dt><span class="t" lang="pl">Poziomy</span><span class="t" lang="en">Levels</span></dt><dd>14</dd></div>
+    <div><dt><span class="t" lang="pl">Po polsku</span><span class="t" lang="en">In Polish</span></dt><dd>Kapitan Pazur</dd></div><div><dt><span class="t" lang="pl">Zawiera dane gry?</span><span class="t" lang="en">Includes game data?</span></dt><dd><span class="t" lang="pl">Nie, potrzebna własna kopia</span><span class="t" lang="en">No, bring your own copy</span></dd></div>
+  </dl>
+</div></section>
+
+<style>
+#co{background:var(--navy);color:#fff}
+#co h2{color:var(--gold)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin:40px 0 52px}
+.big b{display:block;font:900 clamp(60px,7.4vw,104px)/.9 "Grenze Gotisch",serif;color:var(--gold);margin-bottom:10px}
+#co ul{columns:2 320px;column-gap:56px}#co li{break-inside:avoid;margin-bottom:10px}
+@media(max-width:700px){.big{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style>
+<section id="co"><div class="in">
+  <h2><span class="t" lang="pl">Co dodaje ReClaw</span><span class="t" lang="en">What ReClaw adds</span></h2>
+  <div class="big">
+    <p><b>60 fps</b><span class="t" lang="pl">na Switchu, Vicie, New 3DS i PS3, sprawdzone na prawdziwych konsolach</span><span class="t" lang="en">on the Switch, Vita, New 3DS and PS3, checked on real consoles</span></p>
+    <p><b>16:9</b><span class="t" lang="pl">pełna panorama albo klasyczne 4:3, a do tego oddalanie widoku w czterech krokach</span><span class="t" lang="en">full widescreen or the classic 4:3, plus four zoom-out steps</span></p>
+    <p><b>8</b><span class="t" lang="pl">języków menu: polski, angielski, niemiecki, francuski, hiszpański, włoski, portugalski i rosyjski</span><span class="t" lang="en">menu languages: Polish, English, German, French, Spanish, Italian, Portuguese and Russian</span></p>
+  </div>
+  <ul class="t" lang="pl"><li>Mapa poziomu z pomieszczeniami i skarbami, pod przyciskiem Select</li><li>Tryb 3D i drugi ekran ze stanem gracza na New 3DS</li><li>Menu dotykowe na Switchu i Vicie</li><li>Wygładzanie obrazu i efekt CRT</li><li>Litery menu z oryginału albo krój ReClaw</li><li>Obsługa odnowionych filmów w jakości DVD</li><li>Ruch, skok i przeciwnicy mierzeni względem oryginalnego CLAW.EXE</li><li>Beczki i przeciwników można nosić i rzucać jak w oryginale</li></ul>
+  <ul class="t" lang="en"><li>A level map with rooms and treasures, on the Select button</li><li>3D mode and a second screen with player status on the New 3DS</li><li>Touch menus on the Switch and Vita</li><li>Image smoothing and a CRT effect</li><li>The original menu letters or the ReClaw font</li><li>Support for the restored, DVD-quality movies</li><li>Movement, jumping and enemies measured against the original CLAW.EXE</li><li>Kegs and enemies can be carried and thrown as in the original</li></ul>
+</div></section>
+
+<style>
+.way{list-style:none;padding:0;margin-top:40px;position:relative}
+.way li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) 270px;gap:8px 36px;align-items:center;padding:24px 0 24px 84px;position:relative}
+.way li::before{content:"";position:absolute;left:27px;top:0;bottom:0;border-left:6px dashed var(--red)}
+.way li:first-child::before{top:50%}.way li:last-child::before{bottom:50%}
+.way li::after{content:"";position:absolute;left:14px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--map);border:6px solid var(--red)}
+.way li:last-child::after{border:0;border-radius:0;width:56px;height:56px;left:2px;margin-top:-28px;background:linear-gradient(45deg,#0000 42%,var(--red) 42% 58%,#0000 58%),linear-gradient(-45deg,#0000 42%,var(--red) 42% 58%,#0000 58%),var(--map)}
+.way p{font-size:18px}
+.way a.btn{white-space:nowrap}
+.more{margin-top:34px}
+@media(max-width:900px){.way li{grid-template-columns:minmax(0,1fr);padding-left:68px}}
+</style>
+<section class="map" id="pobierz"><div class="in">
+  <h2><span class="t" lang="pl">Wybierz swój okręt</span><span class="t" lang="en">Choose your ship</span></h2>
+  <ol class="way">
+    <li><h3>Nintendo Switch</h3><p><span class="t" lang="pl">Rozpakuj ZIP na kartę SD, folder ma już właściwy układ. Testowane na Switchu OLED z Atmosphère.</span><span class="t" lang="en">Unpack the ZIP to the SD card, the folder layout is ready. Tested on a Switch OLED with Atmosphère.</span></p>
+      <div class="row"><a class="btn d" href="https://github.com/eHerbaciarz/reclaw-engine/releases/download/v0.2-alpha/reclaw-switch-sd.zip">ZIP, 19 MB</a><a href="https://github.com/eHerbaciarz/reclaw-engine/releases/download/v0.2-alpha/reclaw-switch.nro">.nro</a></div></li>
+    <li><h3>PS Vita</h3><p><span class="t" lang="pl">Zainstaluj paczkę VPK. Testowane na firmware 3.65 z HENkaku Ensō.</span><span class="t" lang="en">Install the VPK package. Tested on firmware 3.65 with HENkaku Ensō.</span></p>
+      <div class="row"><a class="btn d" href="https://github.com/eHerbaciarz/reclaw-engine/releases/download/v0.2-alpha/reclaw-vita.vpk">VPK, 17 MB</a></div></li>
+    <li><h3>Nintendo 3DS</h3><p><span class="t" lang="pl">Testowane na New 3DS z Luma3DS. Starszy 3DS i 2DS czekają na sprawdzenie.</span><span class="t" lang="en">Tested on a New 3DS with Luma3DS. The older 3DS and 2DS haven’t been checked yet.</span></p>
+      <div class="row"><a class="btn d" href="https://github.com/eHerbaciarz/reclaw-engine/releases/download/v0.2-alpha/reclaw-3ds-sd.zip">ZIP, 32 MB</a><a href="https://github.com/eHerbaciarz/reclaw-engine/releases/download/v0.2-alpha/reclaw-3ds.cia">.cia</a><a href="https://github.com/eHerbaciarz/reclaw-engine/releases/download/v0.2-alpha/reclaw-3ds.3dsx">.3dsx</a></div></li>
+    <li><h3>PlayStation 3</h3><p><span class="t" lang="pl">Osobna paczka dla CFW i osobna dla PS3HEN. Testowane na PS3 Slim z Evilnat CFW 4.93.</span><span class="t" lang="en">One package for CFW, another for PS3HEN. Tested on a PS3 Slim with Evilnat CFW 4.93.</span></p>
+      <div class="row"><a class="btn d" href="https://github.com/eHerbaciarz/reclaw-engine/releases/download/v0.2-alpha/reclaw-ps3.pkg">PKG, 21 MB</a><a href="https://github.com/eHerbaciarz/reclaw-engine/releases/download/v0.2-alpha/reclaw-ps3-hen.pkg"><span class="t" lang="pl">PKG dla HEN</span><span class="t" lang="en">PKG for HEN</span></a></div></li>
+    <li><h3>Windows</h3><p><span class="t" lang="pl">Wersja 64-bitowa, nowość w ReClaw 0.2.</span><span class="t" lang="en">The 64-bit version, new in ReClaw 0.2.</span></p>
+      <div class="row"><a class="btn d" href="https://github.com/eHerbaciarz/reclaw-engine/releases/download/v0.2-alpha/reclaw-windows-x86_64.zip">ZIP, 38 MB</a></div></li>
+  </ol>
+  <p class="more"><a href="https://github.com/eHerbaciarz/reclaw-engine/releases"><span class="t" lang="pl">Wszystkie wydania na GitHubie</span><span class="t" lang="en">All releases on GitHub</span></a></p>
+</div></section>
+
+<style>
+#start{background:var(--ink);color:#fff}#start h2,#start h3{color:var(--gold)}
+.st{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 64px;margin-top:36px;align-items:start}
+.st ol{list-style:none;padding:0;counter-reset:s}.st ol li{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);margin-bottom:28px}
+.st ol li::before{content:counter(s);font:900 72px/.8 "Grenze Gotisch",serif;color:#ee7d1b}
+.st h3{margin-bottom:8px}
+pre{margin:0;padding:24px 26px;background:#3a160c;font:16px/1.75 ui-monospace,Consolas,monospace;overflow-x:auto}pre b{color:var(--gold)}
+@media(max-width:800px){.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="start"><div class="in">
+  <h2><span class="t" lang="pl">Jak zagrać</span><span class="t" lang="en">How to play</span></h2>
+  <div class="st"><ol>
+    <li><div><h3><span class="t" lang="pl">Pobierz ReClaw</span><span class="t" lang="en">Download ReClaw</span></h3><p><span class="t" lang="pl">Wgraj paczkę na konsolę i uruchom raz. Gra sama utworzy swoje foldery.</span><span class="t" lang="en">Copy the package to your console and start it once. The game creates its own folders.</span></p></div></li>
+    <li><div><h3><span class="t" lang="pl">Dorzuć CLAW.REZ</span><span class="t" lang="en">Add CLAW.REZ</span></h3><p><span class="t" lang="pl">Skopiuj go z własnej płyty do folderu <code>data/pl</code>, a obok wrzuć CLAW.FEC, jeśli chcesz filmy. Angielskie wydanie trafia do <code>data/en</code>.</span><span class="t" lang="en">Copy it from your own disc to <code>data/pl</code> or <code>data/en</code>, with CLAW.FEC next to it if you want the movies.</span></p></div></li>
+    <li><div><h3><span class="t" lang="pl">Graj</span><span class="t" lang="en">Play</span></h3><p><span class="t" lang="pl">Masz kilka wydań gry? Język zmienisz w Opcjach, zadziała po ponownym uruchomieniu.</span><span class="t" lang="en">Got several releases of the game? Switch the language in Options, it applies after a restart.</span></p></div></li>
+  </ol>
+<pre>reclaw/
+├ <b>data/</b>
+│  ├ <b>pl/</b>  CLAW.REZ, CLAW.FEC
+│  └ <b>en/</b>  CLAW.REZ, CLAW.FEC
+├ lang/
+├ movies/
+└ save/  reclaw.log</pre></div>
+</div></section>
+
+<style>
+#foto{background:var(--red);color:#fff}#foto h2{margin-bottom:34px}
+.g{display:grid;grid-template-columns:1.63fr 1fr;gap:18px}.g>div{display:grid;gap:18px;align-content:start}
+.g figcaption{padding-top:8px;font-size:17px}.g img{width:100%;height:auto}
+.cmpw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 52px;align-items:center;margin-top:76px}
+.cmp{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000;--x:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%}.cmp .old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp input{position:absolute;inset:0 auto 0 -22px;width:calc(100% + 44px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp i{position:absolute;inset:0 auto 0 var(--x);width:6px;margin-left:-3px;background:var(--gold);pointer-events:none}
+.cmp:focus-within{outline:4px solid var(--gold)}
+.cmp b{position:absolute;bottom:0;padding:4px 14px;background:var(--ink);pointer-events:none}.cmp .r{right:0}
+.cmpw p{margin:18px 0 24px}
+@media(max-width:800px){.g,.cmpw{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="foto"><div class="in">
+  <h2><span class="t" lang="pl">Na prawdziwym sprzęcie</span><span class="t" lang="en">On real hardware</span></h2>
+  <div class="g"><div>
+    <figure><img src="../img/switch-main-menu.jpg" width="1200" height="623" loading="lazy" alt="Menu główne po polsku na Switchu OLED" data-en="The Polish main menu on a Switch OLED"><figcaption><span class="t" lang="pl">Switch OLED, menu polskiego wydania</span><span class="t" lang="en">Switch OLED, the Polish release’s menu</span></figcaption></figure>
+    <figure><img src="../img/vita-intro-movie.jpg" width="1200" height="668" loading="lazy" alt="Film wprowadzający na PS Vita" data-en="The intro movie on a PS Vita"><figcaption><span class="t" lang="pl">PS Vita, film wprowadzający</span><span class="t" lang="en">PS Vita, the intro movie</span></figcaption></figure></div>
+    <div><figure><img src="../img/3ds-gameplay.jpg" width="835" height="1100" loading="lazy" alt="La Roca na New 3DS, stan gracza na dolnym ekranie" data-en="La Roca on a New 3DS, player status on the lower screen"><figcaption><span class="t" lang="pl">New 3DS, na dole wynik, zdrowie i broń</span><span class="t" lang="en">New 3DS, with score, health and weapons below</span></figcaption></figure></div>
+  </div>
+  <div class="cmpw">
+    <div class="cmp" id="cmp"><img src="../img/film-claw-po.jpg" width="704" height="544" loading="lazy" alt="Kadr z odnowionego filmu" data-en="A frame from the restored movie"><img class="old" src="../img/film-claw-przed.jpg" width="704" height="544" loading="lazy" alt="Ten sam kadr z wersji CD" data-en="The same frame from the CD version"><b>CD</b><b class="r">DVD</b><i></i><input id="cmpx" type="range" min="0" max="100" step=".1" value="50" aria-label="CD / DVD"></div>
+    <div><h3><span class="t" lang="pl">Odnowione filmy</span><span class="t" lang="en">Restored movies</span></h3><p><span class="t" lang="pl">Zamiast 320×240 z płyty CD: materiał z DVD w 704×544, z poprawionymi kolorami, bez przeplotu i z lepszym dźwiękiem. Przesuń suwak, żeby porównać.</span><span class="t" lang="en">Instead of 320×240 from the CD: the DVD source at 704×544, with corrected colours, no interlacing and better audio. Drag the slider to compare.</span></p><a class="btn" href="https://github.com/eHerbaciarz/reclaw-engine/releases/tag/movies"><span class="t" lang="pl">Pobierz filmy</span><span class="t" lang="en">Download the movies</span></a></div>
+  </div>
+</div></section>
+
+<style>
+#faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px 64px;align-items:start}
+details{border-bottom:2px dashed #1f0b0666}summary{font-weight:800;font-size:21px;padding:12px 0}details p{padding:0 0 20px}
+@media(max-width:800px){#faq .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="map" id="faq"><div class="in">
+  <h2><span class="t" lang="pl">Pytania z pokładu</span><span class="t" lang="en">Questions from the crew</span></h2><div>
+  <details open><summary><span class="t" lang="pl">Czy da się już przejść całą grę?</span><span class="t" lang="en">Can I play the whole game yet?</span></summary><p><span class="t" lang="pl">Od wersji 0.2 uruchamia się wszystkie 14 poziomów, ale to wciąż wczesna alfa. Poziom 14 ma błędy, a bossom brakuje jeszcze kilku zachowań z oryginału.</span><span class="t" lang="en">As of version 0.2 all 14 levels start, but this is still an early alpha. Level 14 has bugs, and the bosses still lack a few of their original behaviours.</span></p></details>
+  <details><summary><span class="t" lang="pl">Skąd wziąć CLAW.REZ?</span><span class="t" lang="en">Where do I get CLAW.REZ?</span></summary><p><span class="t" lang="pl">Z własnej kopii gry. ReClaw nie zawiera żadnych jej danych.</span><span class="t" lang="en">From your own copy of the game. ReClaw contains none of its data.</span></p></details>
+  <details><summary><span class="t" lang="pl">Czy zadziała na starym 3DS?</span><span class="t" lang="en">Will it run on an Old 3DS?</span></summary><p><span class="t" lang="pl">Nie wiadomo. Mam tylko New 3DS, więc jeśli sprawdzisz na starszym modelu, daj znać na GitHubie.</span><span class="t" lang="en">Nobody knows yet. I only have a New 3DS, so if you try an older model, let me know on GitHub.</span></p></details>
+  <details><summary><span class="t" lang="pl">Jak zgłosić błąd?</span><span class="t" lang="en">How do I report a bug?</span></summary><p><span class="t" lang="pl"><a href="https://github.com/eHerbaciarz/reclaw-engine/issues">Załóż zgłoszenie na GitHubie</a> i dołącz plik <code>save/reclaw.log</code>, a po zawieszeniu gry <code>save/reclaw_previous.log</code>.</span><span class="t" lang="en"><a href="https://github.com/eHerbaciarz/reclaw-engine/issues">Open an issue on GitHub</a> and attach <code>save/reclaw.log</code>, or <code>save/reclaw_previous.log</code> after a crash.</span></p></details>
+  <details><summary><span class="t" lang="pl">Czym ReClaw różni się od OpenClaw?</span><span class="t" lang="en">How does ReClaw differ from OpenClaw?</span></summary><p><span class="t" lang="pl">Wyrósł z niego oraz z projektów claw-web i ClawSwitch, ale skupia się na konsolach. Nazwę zmieniłem, bo „OpenClaw” w wyszukiwarce prowadzi dziś głównie do asystenta AI.</span><span class="t" lang="en">It grew out of OpenClaw, claw-web and ClawSwitch, but focuses on consoles. I renamed it because searching for “OpenClaw” now mostly finds an AI assistant.</span></p></details>
+</div></div></section>
+
+<style>
+#herbata{background:#a42a09 url(ember.png) center/cover;image-rendering:pixelated;color:#fff;padding:0}
+#herbata .o{background:#3a0a04b0;padding-block:clamp(56px,7vw,90px)}#herbata p{margin:16px 0 26px;font-size:21px}
+footer{background:var(--ink);color:#fff;padding-block:44px;font-size:17px}footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
+@media(max-width:800px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="herbata"><div class="o"><div class="in"><h2><span class="t" lang="pl">Postaw kapitanowi herbatę</span><span class="t" lang="en">Buy the captain a tea</span></h2><p><span class="t" lang="pl">ReClaw jest i zostanie darmowy. Jeśli sprawił Ci radość, możesz wesprzeć mnie jednorazowo, bez subskrypcji.</span><span class="t" lang="en">ReClaw is and will stay free. If it made your day, you can leave a one-time tip, with no subscription.</span></p>
+<div class="row"><a class="btn" href="https://ko-fi.com/eherbaciarz">Ko-fi</a><a class="btn" href="https://suppi.pl/eherbaciarz">Suppi (BLIK)</a></div></div></div></section>
+</main>
+<footer><div class="in">
+<p><span class="t" lang="pl">ReClaw bazuje na projektach</span><span class="t" lang="en">ReClaw builds on</span> <a href="https://github.com/pjasicek/OpenClaw">OpenClaw</a>, <a href="https://github.com/arthurboss/claw-web">claw-web</a> <span class="t" lang="pl">i</span><span class="t" lang="en">and</span> <a href="https://github.com/djmuted/ClawSwitch">ClawSwitch</a>. <span class="t" lang="pl">Licencja GPL-3.0. Powstaje z pomocą Claude.</span><span class="t" lang="en">GPL-3.0 licence. Made with the help of Claude.</span></p>
+<p><span class="t" lang="pl">Projekt fanowski, niepowiązany z Monolith Productions ani Warner Bros. „Claw” i „Captain Claw” to ich znaki towarowe.</span><span class="t" lang="en">A fan project, not affiliated with Monolith Productions or Warner Bros. “Claw” and “Captain Claw” are their trademarks.</span> <a href="#top"><span class="t" lang="pl">Na górę</span><span class="t" lang="en">Back to top</span></a></p>
+</div></footer>
+<script>
+{
+  const root=document.documentElement,b=document.getElementById('lang'),imgs=[...document.querySelectorAll('img[data-en]')];
+  imgs.forEach(i=>i.dataset.pl=i.alt);
+  const set=l=>{root.dataset.l=root.lang=l;b.textContent=l==='en'?'PL':'EN';b.setAttribute('aria-label',l==='en'?'Przełącz na polski':'Switch to English');imgs.forEach(i=>i.alt=i.dataset[l])};
+  let l;try{l=localStorage.getItem('lang')}catch{}
+  set(l==='en'||l==='pl'?l:/^pl/i.test(navigator.language)?'pl':'en');
+  b.addEventListener('click',()=>{const n=root.lang==='en'?'pl':'en';set(n);try{localStorage.setItem('lang',n)}catch{}});
+  const c=document.getElementById('cmp'),x=document.getElementById('cmpx'),m=()=>c.style.setProperty('--x',x.value+'%');x.addEventListener('input',m);m();
+}
+</script>
+</body></html>
