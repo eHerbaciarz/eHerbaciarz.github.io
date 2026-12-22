@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlayLink Patcher: gry PlayLink na nowym Androidzie</title>
+<meta name="description" content="PlayLink Patcher naprawia Twoje kopie aplikacji PlayLink, żeby gry imprezowe z PS4 znów działały z telefonami na Androidzie 15 i 16. Windows, Linux i Android.">
+<meta property="og:title" content="PlayLink Patcher"><meta property="og:description" content="Gry PlayLink z PS4 znów działają z nowym telefonem.">
+<meta name="theme-color" content="#0a9c96">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23231252'/%3E%3Cg fill='none' stroke-width='4.5'%3E%3Crect x='4' y='11' width='14' height='10' rx='5' stroke='%23ffcf24'/%3E%3Crect x='14' y='11' width='14' height='10' rx='5' stroke='%23ff5a4a'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Titan One";font-weight:400;src:url(../fonts/titan-one-latin-ext-400-normal.woff2);font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Titan One";font-weight:400;src:url(../fonts/titan-one-latin-400-normal.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Albert Sans";font-weight:100 900;src:url(../fonts/albert-sans-latin-ext-wght-normal.woff2);font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Albert Sans";font-weight:100 900;src:url(../fonts/albert-sans-latin-wght-normal.woff2);font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+p,ul,ol,dl,h1,h2,h3,figure{margin:0}p{max-width:64ch}a{color:inherit;text-underline-offset:.2em}
+ul,ol{padding-left:1.15em}img{display:block;max-width:100%;height:auto}code{font:inherit;font-weight:700;overflow-wrap:anywhere}
+.in{max-width:1200px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:12px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}nav a:hover{text-decoration:underline}
+nav .me{margin-right:auto}
+nav button{min-width:44px;min-height:44px;border:2px solid currentColor;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:700;padding:0 12px;cursor:pointer}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:14px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:1.3em}details[open] summary::after{content:"–"}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html:not([data-l=en]) [lang=en].t,html[data-l=en] [lang=pl].t{display:none}
+@media(max-width:760px){nav .me{flex:1 0 100%}nav{position:relative;padding-right:0}nav button{position:absolute;right:0;top:12px}nav{gap:0 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--ink:#231252;--teal:#12b5ad;--red:#e8392f;--blue:#1f62e0;--yellow:#ffcf24;--green:#178a43}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Titan One",Impact,sans-serif;font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(33px,4.4vw,54px)}h3{font-size:24px}
+section{padding-block:clamp(60px,8vw,104px)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:14px;background:var(--ink);color:#fff;font-weight:750;text-decoration:none}.btn:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--teal);overflow:hidden}.hero nav .me{font:27px "Titan One",sans-serif}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 56px;align-items:center;padding:26px 0 76px}
+h1{font-size:clamp(52px,6.7vw,98px);line-height:.9;color:#fff;text-shadow:0 7px 0 var(--ink)}
+.say p{font-size:clamp(19px,1.7vw,22px);margin:28px 0 24px;max-width:34ch;font-weight:550}.say small{display:block;margin-top:16px;font-size:16px;max-width:44ch}
+.set{position:relative;padding-bottom:36px}
+.tv{position:relative;background:var(--ink);border-radius:22px;padding:14px 14px 20px}
+.tv::after{content:"";position:absolute;left:18%;right:44%;bottom:-16px;height:16px;background:#170b3a;border-radius:0 0 14px 14px}
+.scr{min-height:310px;border-radius:12px;background:var(--yellow);padding:28px 30px;display:flex;flex-direction:column;justify-content:center;padding-right:44%;transition:background .25s}
+.scr h2{font-size:clamp(23px,2.3vw,31px)}.scr p{margin-top:12px;font-size:17px;font-weight:550}
+.set.ok .scr{background:#8ff0a8}
+.ph{position:absolute;right:16px;bottom:0;width:37%;min-width:200px;background:#fff;border:9px solid #170b3a;border-radius:28px;padding:16px 10px 12px;display:grid;gap:8px;transform:rotate(3deg)}
+.ph button{min-height:62px;border:0;border-radius:12px;color:#fff;font:700 16px/1.2 "Albert Sans",sans-serif;padding:8px 10px;cursor:pointer;background:var(--c)}
+.ph button:nth-child(3){color:var(--ink)}.ph button:hover{text-decoration:underline}
+.ph button:focus-visible{outline-color:var(--ink)}
+.set.ok .ph button:not([aria-pressed=true]){opacity:.38}
+.chain{position:absolute;left:36%;bottom:-8px;width:26%;height:60px;overflow:visible}
+.chain g{transition:transform .35s cubic-bezier(.3,1.6,.6,1)}.chain .b{transform:translate(26px,-9px) rotate(16deg)}
+.set.ok .chain .b{transform:none}
+@media(max-width:900px){.show{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.scr{padding:22px 20px;min-height:210px;justify-content:flex-start}.ph{position:relative;right:auto;width:100%;transform:none;margin-top:44px;grid-template-columns:1fr 1fr}.chain{display:none}.set{padding:0}}
+</style>
+<header class="hero" id="top"><div class="in">
+<nav>
+  <a class="me" href="../index.html">Herbaciarz</a>
+  <a href="#po-co"><span class="t" lang="pl">Po co to</span><span class="t" lang="en">What it’s for</span></a><a href="#pobierz"><span class="t" lang="pl">Pobierz</span><span class="t" lang="en">Download</span></a><a href="#start"><span class="t" lang="pl">Instrukcja</span><span class="t" lang="en">Guide</span></a><a href="#gry"><span class="t" lang="pl">Gry</span><span class="t" lang="en">Games</span></a><a href="#faq">FAQ</a>
+  <a href="https://github.com/eHerbaciarz/playlink-android-patcher">GitHub</a>
+  <button id="lang" type="button" aria-label="Switch to English">EN</button>
+</nav>
+<div class="show">
+  <div class="say"><h1>PlayLink Patcher</h1>
+  <p><span class="t" lang="pl">Gry PlayLink z PS4 potrzebują telefonu, a na nowym Androidzie ich aplikacje się sypią. Patcher naprawia je i łączy z powrotem.</span><span class="t" lang="en">PS4 PlayLink games need a phone, but their apps break on new Android versions. The patcher repairs and reconnects them.</span></p>
+  <a class="btn" id="dl" href="#pobierz"><span class="t" lang="pl">Pobierz za darmo</span><span class="t" lang="en">Download for free</span></a></div>
+  <div class="set" id="set">
+    <div class="tv"><div class="scr" aria-live="polite">
+      <div data-a="0"><h2><span class="t" lang="pl">Co robi Twoja aplikacja?</span><span class="t" lang="en">What does your app do?</span></h2><p><span class="t" lang="pl">Odpowiedz na telefonie.</span><span class="t" lang="en">Answer on the phone.</span></p></div>
+      <div data-a="1" hidden><h2><span class="t" lang="pl">Blokada wersji</span><span class="t" lang="en">Version block</span></h2><p><span class="t" lang="pl">Android 15 odrzuca zbyt stare aplikacje. Patcher podnosi ich <code>targetSdkVersion</code> do 24.</span><span class="t" lang="en">Android 15 rejects apps that are too old. The patcher raises their <code>targetSdkVersion</code> to 24.</span></p></div>
+      <div data-a="2" hidden><h2><span class="t" lang="pl">Nowe wywołanie systemu</span><span class="t" lang="en">A new system call</span></h2><p><span class="t" lang="pl">Android 16 mówi do Unity w sposób, którego stare gry nie znają. Patcher tłumaczy to na znaną im wersję.</span><span class="t" lang="en">Android 16 talks to Unity in a way old games don’t know. The patcher translates it back.</span></p></div>
+      <div data-a="3" hidden><h2><span class="t" lang="pl">Pamięć za daleko</span><span class="t" lang="en">Memory too far away</span></h2><p><span class="t" lang="pl">Unity 2017–2018 gubi się, gdy system rozrzuca pamięć. Patcher trzyma ją w jednym miejscu.</span><span class="t" lang="en">Unity 2017–2018 gets lost when the system scatters memory. The patcher keeps it in one place.</span></p></div>
+      <div data-a="4" hidden><h2><span class="t" lang="pl">Brakujące tłumaczenia</span><span class="t" lang="en">Missing translations</span></h2><p><span class="t" lang="pl">To Wordhunters. Patcher uzupełnia w nim 35 polskich tekstów.</span><span class="t" lang="en">That’s Wordhunters. The patcher fills in 35 missing Polish strings.</span></p></div>
+    </div></div>
+    <svg class="chain" viewBox="0 0 150 60" aria-hidden="true"><g fill="none" stroke-width="11"><g><rect x="6" y="16" width="76" height="30" rx="15" stroke="#ffcf24"/></g><g class="b"><rect x="62" y="16" width="76" height="30" rx="15" stroke="#e8392f"/></g><path d="M58 46h9a15 15 0 0 0 15-15" stroke="#ffcf24"/></g></svg>
+    <div class="ph" id="ph"><button type="button" style="--c:var(--red)" aria-pressed="false"><span class="t" lang="pl">Nie da się zainstalować</span><span class="t" lang="en">Won’t install</span></button><button type="button" style="--c:var(--blue)" aria-pressed="false"><span class="t" lang="pl">Znika po 2 sekundach</span><span class="t" lang="en">Closes after 2 seconds</span></button><button type="button" style="--c:var(--yellow)" aria-pressed="false"><span class="t" lang="pl">Wywala się w trakcie gry</span><span class="t" lang="en">Crashes mid-game</span></button><button type="button" style="--c:var(--green)" aria-pressed="false"><span class="t" lang="pl">Pokazuje dziwne napisy</span><span class="t" lang="en">Shows odd labels</span></button></div>
+  </div>
+</div></div></header>
+
+<main>
+<style>
+#po-co{background:var(--ink);color:#fff}#po-co .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 72px;align-items:start}
+#po-co p{font-size:20px}#po-co p+p{margin-top:16px}#po-co h2{color:var(--yellow)}
+@media(max-width:800px){#po-co .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="po-co"><div class="in"><h2><span class="t" lang="pl">Gra działa. Zawiódł telefon.</span><span class="t" lang="en">The game works. The phone let you down.</span></h2>
+<div><p><span class="t" lang="pl">PlayLink to seria imprezowych gier na PS4, w których zamiast pada każdy trzyma własny telefon. Quizy, śpiewanie, zgadywanki i kryminał dla całej kanapy.</span><span class="t" lang="en">PlayLink is a line of PS4 party games where everyone holds their own phone instead of a controller. Quizzes, singing, guessing games and a crime story for the whole sofa.</span></p>
+<p><span class="t" lang="pl">Bez aplikacji towarzyszącej nie da się dołączyć do zabawy, a stare aplikacje często nie działają już na nowych Androidach. Patcher sprawdza Twoje kopie APK, dobiera poprawki i zapisuje naprawione wersje. Plików gier nie zawiera.</span><span class="t" lang="en">Without the companion app you can’t join in, and the old apps often no longer run on new Android versions. The patcher checks your own APK backups, picks the right fixes and saves repaired copies. It contains no game files.</span></p></div>
+</div></section>
+
+<style>
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pf a{display:flex;flex-direction:column;gap:10px;min-height:300px;padding:34px clamp(18px,3vw,40px);color:#fff;text-decoration:none}
+.pf h3{font-size:clamp(34px,3.8vw,52px)}.pf b{margin-top:auto;font-size:20px;text-decoration:underline;text-underline-offset:.25em}
+.pf .w{background:var(--blue)}.pf .l{background:var(--red)}.pf .a{background:var(--yellow);color:var(--ink)}
+.pf a:hover h3{text-decoration:underline}.pf a:focus-visible{outline-offset:-8px}
+.pf i{font-style:normal;font-weight:750;display:none}.pf .you i{display:block}
+#pobierz{padding-bottom:0}#pobierz .in{margin-bottom:36px}#pobierz .in p{margin-top:12px;font-size:20px}
+@media(max-width:760px){.pf{grid-template-columns:minmax(0,1fr)}.pf a{min-height:210px}}
+</style>
+<section id="pobierz"><div class="in"><h2><span class="t" lang="pl">Wybierz sprzęt</span><span class="t" lang="en">Pick your device</span></h2><p><span class="t" lang="pl">Wydanie 1.0 z 21 grudnia 2026. Wszystko działa offline.</span><span class="t" lang="en">Release 1.0 from 21 December 2026. Everything works offline.</span></p></div>
+<div class="pf" id="pf">
+  <a class="w" data-os="win" href="https://github.com/eHerbaciarz/playlink-android-patcher/releases/download/v1.0/PlayLinkPatcher-1.2-win64.zip"><h3>Windows</h3><i><span class="t" lang="pl">To Twój system</span><span class="t" lang="en">This is your system</span></i><p><span class="t" lang="pl">Kreator w trzech krokach, wersja 1.2 dla systemów 64-bitowych. Javy nie trzeba instalować.</span><span class="t" lang="en">A three-step wizard, version 1.2 for 64-bit systems. No need to install Java.</span></p><b><span class="t" lang="pl">Pobierz ZIP, 75 MB</span><span class="t" lang="en">Download ZIP, 75 MB</span></b></a>
+  <a class="l" data-os="lin" href="https://github.com/eHerbaciarz/playlink-android-patcher/releases/download/v1.0/PlayLinkPatcher-1.2-linux-x64.tar.gz"><h3>Linux</h3><i><span class="t" lang="pl">To Twój system</span><span class="t" lang="en">This is your system</span></i><p><span class="t" lang="pl">Ten sam kreator w wersji 1.2 dla x86_64 oraz tryb terminalowy.</span><span class="t" lang="en">The same 1.2 wizard for x86_64, plus a terminal mode.</span></p><b><span class="t" lang="pl">Pobierz tar.gz, 77 MB</span><span class="t" lang="en">Download tar.gz, 77 MB</span></b></a>
+  <a class="a" data-os="and" href="https://github.com/eHerbaciarz/playlink-android-patcher/releases/download/v1.0/PlayLinkPatcher-0.4-arm64.apk"><h3>Android</h3><i><span class="t" lang="pl">To Twój system</span><span class="t" lang="en">This is your system</span></i><p><span class="t" lang="pl">Wersja 0.4 alfa na telefony ARM64 z Androidem 9 lub nowszym. Bez komputera i bez roota.</span><span class="t" lang="en">Version 0.4 alpha for ARM64 phones with Android 9 or later. No computer, no root.</span></p><b><span class="t" lang="pl">Pobierz APK, 8 MB</span><span class="t" lang="en">Download APK, 8 MB</span></b></a>
+</div></section>
+
+<style>
+#start{background:#e9f8f7}
+.how{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px 56px;margin-top:40px;align-items:start}
+.how img{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 2px var(--ink)}.how h3{margin:26px 0 12px}.how li{margin-bottom:8px;max-width:62ch}
+.warn{margin-top:44px;padding:24px 28px;background:var(--red);color:#fff;border-radius:14px;max-width:none;font-size:19px}
+@media(max-width:800px){.how{grid-template-columns:minmax(0,1fr)}.how div+div img{max-width:280px}}
+</style>
+<section id="start"><div class="in"><h2><span class="t" lang="pl">Jak naprawić aplikację</span><span class="t" lang="en">How to repair an app</span></h2>
+<div class="how">
+  <div><img src="../img/playlink-windows.jpg" width="1201" height="825" loading="lazy" alt="Kreator na Windowsie: wybór folderu z kopiami APK" data-en="The Windows wizard: choosing the APK folder">
+  <h3><span class="t" lang="pl">Na komputerze</span><span class="t" lang="en">On a computer</span></h3>
+  <ol class="t" lang="pl"><li>Rozpakuj całe archiwum i uruchom kreator. Na pierwszym ekranie wybierz Polski.</li><li>Wskaż folder z kopiami APK i kliknij <b>Skanuj folder</b>.</li><li>Zaznacz gry i wybierz <b>Zastosuj poprawki</b>. Oryginały zostają nietknięte.</li><li>Skopiuj naprawione pliki z podfolderu <code>Patched-…</code> na telefon i zainstaluj.</li></ol>
+  <ol class="t" lang="en"><li>Extract the whole archive and start the wizard.</li><li>Choose the folder with your APK backups and click <b>Scan folder</b>.</li><li>Select games and click <b>Patch selected</b>. Your originals stay untouched.</li><li>Copy the repaired files from the <code>Patched-…</code> subfolder to your phone and install them.</li></ol></div>
+  <div><img src="../img/playlink-android.jpg" width="738" height="1430" loading="lazy" alt="Lista zainstalowanych gier na Androidzie" data-en="The list of installed games on Android">
+  <h3><span class="t" lang="pl">Na telefonie</span><span class="t" lang="en">On the phone</span></h3>
+  <ol class="t" lang="pl"><li>Wybierz grę z listy albo plik APK.</li><li>Naciśnij <b>Popraw</b>, potem zapisz oryginał i poprawkę.</li><li>Patcher poprowadzi Cię przez wymianę aplikacji.</li></ol>
+  <ol class="t" lang="en"><li>Pick a game from the list or an APK file.</li><li>Tap <b>Patch</b>, then save the original and the patched copy.</li><li>The patcher guides you through replacing the app.</li></ol></div>
+</div>
+<p class="warn"><span class="t" lang="pl"><b>Zanim odinstalujesz oryginał, zabezpiecz jego dane.</b> Naprawiona aplikacja ma inny podpis, więc Android może wymagać usunięcia starej, a to kasuje jej lokalne dane. Kopia APK nie zawiera zapisów, ustawień ani plików OBB.</span><span class="t" lang="en"><b>Back up the app’s data before uninstalling the original.</b> The repaired app has a different signature, so Android may require removing the old one, which deletes its local data. An APK backup doesn’t include saves, settings or OBB files.</span></p>
+</div></section>
+
+<style>
+#gry{background:var(--yellow)}
+.gl{list-style:none;padding:0;margin:36px 0 34px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 48px}
+.gl li{font:clamp(20px,1.9vw,25px)/1.2 "Titan One",sans-serif;padding:15px 0;border-bottom:3px solid var(--ink)}
+.gl span.n{display:block;font:550 16px/1.4 "Albert Sans",sans-serif;margin-top:4px}
+#gry p+p{margin-top:12px}
+</style>
+<section id="gry"><div class="in"><h2><span class="t" lang="pl">Sprawdzone gry</span><span class="t" lang="en">Tested games</span></h2>
+<ul class="gl">
+<li><span class="t" lang="pl">Wiedza to potęga</span><span class="t" lang="en">Knowledge is Power</span></li><li><span class="t" lang="pl">Wiedza to potęga: Dekady</span><span class="t" lang="en">Knowledge is Power: Decades</span></li><li>That’s You!</li><li>Frantics</li><li>Chimparty</li><li>Melbits World</li><li>Wordhunters<span class="n"><span class="t" lang="pl">z uzupełnionym polskim tłumaczeniem</span><span class="t" lang="en">with the Polish translation completed</span></span></li><li>Just Deal With It!</li><li>SingStar Celebration</li><li>Erica<span class="n"><span class="t" lang="pl">działa bez poprawek</span><span class="t" lang="en">works without patches</span></span></li><li><span class="t" lang="pl">Ukryty Plan</span><span class="t" lang="en">Hidden Agenda</span><span class="n"><span class="t" lang="pl">działa bez poprawek</span><span class="t" lang="en">works without patches</span></span></li></ul>
+<p><span class="t" lang="pl"><b>Jeszcze niesprawdzone:</b> UNO, Ticket to Ride i Battleship.</span><span class="t" lang="en"><b>Not tested yet:</b> UNO, Ticket to Ride and Battleship.</span></p>
+<p><span class="t" lang="pl"><b>Nie do naprawienia:</b> Planet of the Apes: Last Frontier. Aplikacja jest 32-bitowa i nie ruszy na telefonach wyłącznie 64-bitowych.</span><span class="t" lang="en"><b>Can’t be repaired:</b> Planet of the Apes: Last Frontier. The app is 32-bit and won’t start on 64-bit-only phones.</span></p>
+</div></section>
+
+<style>
+#faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px 64px;align-items:start}
+details{border-bottom:3px solid var(--ink)}summary{font-weight:750;font-size:20px;padding:12px 0}details p{padding:0 0 20px}
+@media(max-width:800px){#faq .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="faq"><div class="in"><h2><span class="t" lang="pl">Runda pytań</span><span class="t" lang="en">Question round</span></h2><div>
+<details open><summary><span class="t" lang="pl">Skąd wziąć pliki APK?</span><span class="t" lang="en">Where do I get the APK files?</span></summary><p><span class="t" lang="pl">Z własnych kopii zapasowych albo z telefonu, na którym gra jest zainstalowana. Wersja na Androida skopiuje ją sama.</span><span class="t" lang="en">From your own backups or from a phone that has the game installed. The Android version copies it for you.</span></p></details>
+<details><summary><span class="t" lang="pl">Czy działa na Androidzie 17?</span><span class="t" lang="en">Does it work on Android 17?</span></summary><p><span class="t" lang="pl">Jeszcze tego nie sprawdzono. Poprawki powstały dla Androida 15 i 16.</span><span class="t" lang="en">That hasn’t been checked yet. The fixes were made for Android 15 and 16.</span></p></details>
+<details><summary><span class="t" lang="pl">Mam plik XAPK albo APKS. Co teraz?</span><span class="t" lang="en">I have an XAPK or APKS file. Now what?</span></summary><p><span class="t" lang="pl">Patcher na Androida ich nie otworzy. Jeśli gra jest zainstalowana na telefonie, wybierz ją z listy, a program zbierze wszystkie części.</span><span class="t" lang="en">The Android patcher can’t open those. If the game is installed on the phone, pick it from the list and the app collects every part.</span></p></details>
+<details><summary><span class="t" lang="pl">Czy potrzebuję PS4?</span><span class="t" lang="en">Do I need a PS4?</span></summary><p><span class="t" lang="pl">Tak, razem z grą. Patcher naprawia tylko aplikację na telefon.</span><span class="t" lang="en">Yes, along with the game. The patcher only repairs the phone app.</span></p></details>
+<details><summary><span class="t" lang="pl">Jak zgłosić problem?</span><span class="t" lang="en">How do I report a problem?</span></summary><p><span class="t" lang="pl"><a href="https://github.com/eHerbaciarz/playlink-android-patcher/issues">Opisz go na GitHubie</a>. Z wersji na komputer dołącz <code>patch.log</code>.</span><span class="t" lang="en"><a href="https://github.com/eHerbaciarz/playlink-android-patcher/issues">Describe it on GitHub</a>. From the desktop version, attach <code>patch.log</code>.</span></p></details>
+</div></div></section>
+
+<style>
+#herbata{background:var(--teal)}#herbata p{margin:14px 0 24px;font-size:20px}
+footer{background:var(--ink);color:#fff;padding-block:44px;font-size:16px}footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
+@media(max-width:800px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="herbata"><div class="in"><h2><span class="t" lang="pl">Wygrana runda? Postaw herbatę</span><span class="t" lang="en">Won a round? Buy me a tea</span></h2><p><span class="t" lang="pl">Patcher jest i zostanie darmowy. Możesz wesprzeć mnie jednorazowo, bez subskrypcji.</span><span class="t" lang="en">The patcher is and will stay free. You can leave a one-time tip, with no subscription.</span></p>
+<div class="row"><a class="btn" href="https://ko-fi.com/eherbaciarz">Ko-fi</a><a class="btn" href="https://suppi.pl/eherbaciarz">Suppi (BLIK)</a></div></div></section>
+</main>
+<footer><div class="in"><p><span class="t" lang="pl">Licencja MIT. Powstaje z pomocą Claude.</span><span class="t" lang="en">MIT licence. Made with the help of Claude.</span> <a href="../index.html"><span class="t" lang="pl">Moje inne projekty</span><span class="t" lang="en">My other projects</span></a></p>
+<p><span class="t" lang="pl">Projekt niezależny, niepowiązany z Sony Interactive Entertainment ani twórcami gier. PlayStation i PlayLink to znaki towarowe ich właścicieli.</span><span class="t" lang="en">An independent project, not affiliated with Sony Interactive Entertainment or the game developers. PlayStation and PlayLink are trademarks of their owners.</span> <a href="#top"><span class="t" lang="pl">Na górę</span><span class="t" lang="en">Back to top</span></a></p></div></footer>
+<script>
+{
+  const root=document.documentElement,b=document.getElementById('lang'),imgs=[...document.querySelectorAll('img[data-en]')];
+  imgs.forEach(i=>i.dataset.pl=i.alt);
+  const set=l=>{root.dataset.l=root.lang=l;b.textContent=l==='en'?'PL':'EN';b.setAttribute('aria-label',l==='en'?'Przełącz na polski':'Switch to English');imgs.forEach(i=>i.alt=i.dataset[l])};
+  let l;try{l=localStorage.getItem('lang')}catch{}
+  set(l==='en'||l==='pl'?l:/^pl/i.test(navigator.language)?'pl':'en');
+  b.addEventListener('click',()=>{const n=root.lang==='en'?'pl':'en';set(n);try{localStorage.setItem('lang',n)}catch{}});
+  const s=document.getElementById('set'),q=[...s.querySelectorAll('[data-a]')],bs=[...document.querySelectorAll('#ph button')];
+  bs.forEach((k,i)=>k.addEventListener('click',()=>{const off=k.getAttribute('aria-pressed')==='true',n=off?0:i+1;
+    bs.forEach((o,j)=>o.setAttribute('aria-pressed',j+1===n));q.forEach(d=>d.hidden=+d.dataset.a!==n);s.classList.toggle('ok',n>0)}));
+  const u=navigator.userAgent,os=/Android/.test(u)?'and':/Windows/.test(u)?'win':/Linux/.test(u)?'lin':'',c=os&&document.querySelector(`[data-os=${os}]`);
+  if(c)c.classList.add('you');
+}
+</script>
+</body></html>
