@@ -170,7 +170,8 @@ footer{background:var(--ink);color:#fff;padding-block:44px;font-size:16px}footer
 <div class="row"><a class="btn" href="https://ko-fi.com/eherbaciarz">Ko-fi</a><a class="btn" href="https://suppi.pl/eherbaciarz">Suppi (BLIK)</a></div></div></section>
 </main>
 <footer><div class="in"><p><span class="t" lang="pl">Licencja MIT. Powstaje z pomocą Claude.</span><span class="t" lang="en">MIT licence. Made with the help of Claude.</span> <a href="../index.html"><span class="t" lang="pl">Moje inne projekty</span><span class="t" lang="en">My other projects</span></a></p>
-<p><span class="t" lang="pl">Projekt niezależny, niepowiązany z Sony Interactive Entertainment ani twórcami gier. PlayStation i PlayLink to znaki towarowe ich właścicieli.</span><span class="t" lang="en">An independent project, not affiliated with Sony Interactive Entertainment or the game developers. PlayStation and PlayLink are trademarks of their owners.</span> <a href="#top"><span class="t" lang="pl">Na górę</span><span class="t" lang="en">Back to top</span></a></p></div></footer>
+<p><span class="t" lang="pl">Projekt niezależny, niepowiązany z Sony Interactive Entertainment ani twórcami gier. PlayStation i PlayLink to znaki towarowe ich właścicieli.</span><span class="t" lang="en">An independent project, not affiliated with Sony Interactive Entertainment or the game developers. PlayStation and PlayLink are trademarks of their owners.</span> <a href="#top"><span class="t" lang="pl">Na górę</span><span class="t" lang="en">Back to top</span></a></p><p class="cnt" hidden style="grid-column:1/-1;max-width:none"><span class="t" lang="pl">Odwiedziny tej strony</span><span class="t" lang="en">Visits to this page</span> <img alt="Licznik odwiedzin" data-en="Visit counter" data-count="https://count.getloli.com/get/@herbaciarz-playlink?theme=nixietube-1" style="display:inline-block;height:44px;width:auto;margin-left:12px;vertical-align:middle"></p>
+</div></footer>
 <script>
 {
   const root=document.documentElement,b=document.getElementById('lang'),imgs=[...document.querySelectorAll('img[data-en]')];
@@ -184,6 +185,9 @@ footer{background:var(--ink);color:#fff;padding-block:44px;font-size:16px}footer
     bs.forEach((o,j)=>o.setAttribute('aria-pressed',j+1===n));q.forEach(d=>d.hidden=+d.dataset.a!==n);s.classList.toggle('ok',n>0)}));
   const u=navigator.userAgent,os=/Android/.test(u)?'and':/Windows/.test(u)?'win':/Linux/.test(u)?'lin':'',c=os&&document.querySelector(`[data-os=${os}]`);
   if(c)c.classList.add('you');
+  // licznik odwiedzin: tylko na opublikowanej stronie, osobny dla każdej podstrony
+  const cn=document.querySelector('img[data-count]');
+  if(/\.github\.io$/.test(location.hostname)){cn.onload=()=>cn.parentNode.hidden=false;cn.src=cn.dataset.count}
 }
 </script>
 </body></html>

@@ -223,6 +223,7 @@ footer{background:var(--ink);color:#fff;padding-block:44px;font-size:17px}footer
 <footer><div class="in">
 <p><span class="t" lang="pl">ReClaw bazuje na projektach</span><span class="t" lang="en">ReClaw builds on</span> <a href="https://github.com/pjasicek/OpenClaw">OpenClaw</a>, <a href="https://github.com/arthurboss/claw-web">claw-web</a> <span class="t" lang="pl">i</span><span class="t" lang="en">and</span> <a href="https://github.com/djmuted/ClawSwitch">ClawSwitch</a>. <span class="t" lang="pl">Licencja GPL-3.0. Powstaje z pomocą Claude.</span><span class="t" lang="en">GPL-3.0 licence. Made with the help of Claude.</span></p>
 <p><span class="t" lang="pl">Projekt fanowski, niepowiązany z Monolith Productions ani Warner Bros. „Claw” i „Captain Claw” to ich znaki towarowe.</span><span class="t" lang="en">A fan project, not affiliated with Monolith Productions or Warner Bros. “Claw” and “Captain Claw” are their trademarks.</span> <a href="#top"><span class="t" lang="pl">Na górę</span><span class="t" lang="en">Back to top</span></a></p>
+<p class="cnt" hidden style="grid-column:1/-1;max-width:none"><span class="t" lang="pl">Odwiedziny tej strony</span><span class="t" lang="en">Visits to this page</span> <img alt="Licznik odwiedzin" data-en="Visit counter" data-count="https://count.getloli.com/get/@herbaciarz-reclaw?theme=nixietube-1" style="display:inline-block;height:44px;width:auto;margin-left:12px;vertical-align:middle"></p>
 </div></footer>
 <script>
 {
@@ -233,6 +234,9 @@ footer{background:var(--ink);color:#fff;padding-block:44px;font-size:17px}footer
   set(l==='en'||l==='pl'?l:/^pl/i.test(navigator.language)?'pl':'en');
   b.addEventListener('click',()=>{const n=root.lang==='en'?'pl':'en';set(n);try{localStorage.setItem('lang',n)}catch{}});
   const c=document.getElementById('cmp'),x=document.getElementById('cmpx'),m=()=>c.style.setProperty('--x',x.value+'%');x.addEventListener('input',m);m();
+  // licznik odwiedzin: tylko na opublikowanej stronie, osobny dla każdej podstrony
+  const cn=document.querySelector('img[data-count]');
+  if(/\.github\.io$/.test(location.hostname)){cn.onload=()=>cn.parentNode.hidden=false;cn.src=cn.dataset.count}
 }
 </script>
 </body></html>
