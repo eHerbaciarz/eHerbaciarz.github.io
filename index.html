@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Herbaciarz</title>
-<meta name="description" content="Herbaciarz: ReClaw i stare gry na konsolach. Homebrew na Switcha, PS Vitę, 3DS i PS3.">
+<meta name="description" content="Herbaciarz: ReClaw, PlayLink Patcher i stare gry na konsolach. Homebrew na Switcha, PS Vitę, 3DS i PS3.">
 <meta property="og:title" content="Herbaciarz">
 <meta property="og:description" content="Stare gry na Switchu, Vicie, 3DS i PS3.">
 <meta name="theme-color" content="#ffc531">
@@ -53,7 +53,7 @@ h1{font-size:clamp(44px,6.2vw,80px)}
 <header class="hero"><div class="in">
 <nav>
   <a class="me" href="#">Herbaciarz</a>
-  <a href="#reclaw">ReClaw</a>
+  <a href="#reclaw">ReClaw</a><a href="#playlink">PlayLink</a>
   <a href="#herbata"><span class="t" lang="pl">Wsparcie</span><span class="t" lang="en">Support</span></a>
   <a href="https://github.com/eHerbaciarz">GitHub</a>
   <button id="lang" type="button" aria-label="Switch to English">EN</button>
@@ -180,6 +180,36 @@ dl{margin:0}dl div{display:grid;grid-template-columns:11em 1fr;gap:0 16px;paddin
 </div></section>
 
 <style>
+#playlink{background:#fff;padding-block:clamp(64px,8vw,110px)}
+#playlink .btn.alt{color:var(--ink)}
+.plp{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.plp img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px #2c101522}
+.plp figcaption{padding-top:8px;font-size:15px}
+#playlink .two{margin-top:48px}
+.games{columns:2 200px;column-gap:32px}
+#playlink .note{background:#eef3fb;color:var(--ink)}
+</style>
+<section id="playlink"><div class="in">
+  <div class="lead">
+    <div><h2>PlayLink Patcher</h2><p><span class="t" lang="pl">Gry PlayLink na PS4 wymagają aplikacji na telefon, a te często nie działają już na nowych Androidach. PlayLink Patcher naprawia Twoje własne kopie APK, żeby znów dało się w nie zagrać. Działa na Windowsie i Linuksie, a w wersji alfa także na samym telefonie.</span><span class="t" lang="en">PS4 PlayLink games need a phone app, and those apps often no longer work on new Android phones. PlayLink Patcher repairs your own APK backups so you can play again. It runs on Windows and Linux, and as an alpha on the phone itself.</span></p></div>
+    <div class="row"><a class="btn" href="https://github.com/eHerbaciarz/playlink-android-patcher#pobieranie"><span class="t" lang="pl">Pobieranie i instrukcja</span><span class="t" lang="en">Downloads and guide</span></a><a class="btn alt" href="https://github.com/eHerbaciarz/playlink-android-patcher"><span class="t" lang="pl">Kod na GitHubie</span><span class="t" lang="en">Code on GitHub</span></a></div>
+  </div>
+  <div class="plp">
+    <figure><img src="img/playlink-windows.jpg" width="1201" height="825" loading="lazy" alt="Kreator PlayLink Patcher na Windowsie: wybór folderu z kopiami APK" data-en="PlayLink Patcher wizard on Windows: choosing the APK folder"><figcaption><span class="t" lang="pl">Windows: kreator w trzech krokach, oryginały zostają nietknięte</span><span class="t" lang="en">Windows: a three-step wizard that leaves your originals untouched</span></figcaption></figure>
+    <figure><img src="img/playlink-android.jpg" width="738" height="1430" loading="lazy" alt="PlayLink Patcher na Androidzie: lista zainstalowanych gier ze stanem poprawek" data-en="PlayLink Patcher on Android: installed games with their patch status"><figcaption><span class="t" lang="pl">Android, wersja alfa</span><span class="t" lang="en">Android, alpha</span></figcaption></figure>
+  </div>
+  <div class="two">
+    <div><h3><span class="t" lang="pl">Co naprawia</span><span class="t" lang="en">What it fixes</span></h3>
+      <ul class="t" lang="pl"><li>Blokadę instalacji starych aplikacji na Androidzie 15 i nowszym</li><li>Zamykanie się aplikacji kilka sekund po starcie na Androidzie 16</li><li>Błędy pamięci w grach na Unity 2017–2018</li><li>35 brakujących polskich tekstów w Wordhunters</li></ul>
+      <ul class="t" lang="en"><li>Old apps blocked from installing on Android 15 and later</li><li>Apps closing seconds after launch on Android 16</li><li>Memory crashes in Unity 2017–2018 games</li><li>35 missing Polish strings in Wordhunters</li></ul></div>
+    <div><h3><span class="t" lang="pl">Przetestowane gry</span><span class="t" lang="en">Tested games</span></h3>
+      <ul class="games t" lang="pl"><li>Wiedza to potęga</li><li>Wiedza to potęga: Dekady</li><li>That’s You!</li><li>Frantics</li><li>Chimparty</li><li>Melbits World</li><li>Wordhunters</li><li>Just Deal With It!</li><li>SingStar Celebration</li><li>Erica i Ukryty Plan działają bez poprawek</li></ul>
+      <ul class="games t" lang="en"><li>Knowledge is Power</li><li>Knowledge is Power: Decades</li><li>That’s You!</li><li>Frantics</li><li>Chimparty</li><li>Melbits World</li><li>Wordhunters</li><li>Just Deal With It!</li><li>SingStar Celebration</li><li>Erica and Hidden Agenda work without patches</li></ul></div>
+  </div>
+  <p class="note"><span class="t" lang="pl"><b>Zanim zaczniesz:</b> potrzebujesz własnych kopii APK, patcher nie zawiera plików gier. Poprawiona aplikacja ma inny podpis, więc czasem trzeba odinstalować oryginał, a to kasuje jej lokalne dane. Działanie na Androidzie 17 nie zostało jeszcze sprawdzone.</span><span class="t" lang="en"><b>Before you start:</b> you need your own APK backups, as the patcher contains no game files. A patched app has a different signature, so you may need to uninstall the original, which deletes its local data. Android 17 hasn’t been checked yet.</span></p>
+</div></section>
+
+<style>
 #herbata{padding-block:clamp(64px,8vw,100px)}#herbata .lead{margin-block:0;align-items:center}
 footer{background:var(--ink);color:#fff;padding-block:48px;font-size:15px}
 footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
@@ -192,8 +222,8 @@ footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
 </main>
 
 <footer><div class="in">
-  <p><span class="t" lang="pl">ReClaw bazuje na projektach</span><span class="t" lang="en">ReClaw builds on</span> <a href="https://github.com/pjasicek/OpenClaw">OpenClaw</a>, <a href="https://github.com/arthurboss/claw-web">claw-web</a> <span class="t" lang="pl">i</span><span class="t" lang="en">and</span> <a href="https://github.com/djmuted/ClawSwitch">ClawSwitch</a>. <span class="t" lang="pl">Kod na licencji GPL-3.0, powstaje z pomocą Claude.</span><span class="t" lang="en">The code is GPL-3.0 and made with the help of Claude.</span></p>
-  <p><span class="t" lang="pl">Projekty fanowskie, niepowiązane z wydawcami gier. „Claw” i „Captain Claw” to znaki towarowe ich właścicieli.</span><span class="t" lang="en">Fan projects, not affiliated with the games’ publishers. “Claw” and “Captain Claw” are trademarks of their owners.</span></p>
+  <p><span class="t" lang="pl">ReClaw bazuje na projektach</span><span class="t" lang="en">ReClaw builds on</span> <a href="https://github.com/pjasicek/OpenClaw">OpenClaw</a>, <a href="https://github.com/arthurboss/claw-web">claw-web</a> <span class="t" lang="pl">i</span><span class="t" lang="en">and</span> <a href="https://github.com/djmuted/ClawSwitch">ClawSwitch</a>. <span class="t" lang="pl">ReClaw jest na licencji GPL-3.0, PlayLink Patcher na MIT. Oba powstają z pomocą Claude.</span><span class="t" lang="en">ReClaw is GPL-3.0 and PlayLink Patcher is MIT. Both are made with the help of Claude.</span></p>
+  <p><span class="t" lang="pl">Projekty fanowskie, niepowiązane z wydawcami gier. „Claw”, „Captain Claw”, PlayStation i PlayLink to znaki towarowe ich właścicieli.</span><span class="t" lang="en">Fan projects, not affiliated with the games’ publishers. “Claw”, “Captain Claw”, PlayStation and PlayLink are trademarks of their owners.</span></p>
 </div></footer>
 
 <script>
