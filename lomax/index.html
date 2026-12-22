@@ -7,7 +7,7 @@
 <meta name="description" content="Lomax Plus to fanowska łatka do pecetowej wersji The Adventures of Lomax (Psygnosis, 1996): panorama 16:9, filtry obrazu, język polski, pad i zapis stanu gry.">
 <meta property="og:title" content="Lomax Plus"><meta property="og:description" content="The Adventures of Lomax w 16:9, po polsku i z padem.">
 <meta property="og:image" content="https://eherbaciarz.github.io/lomax/og.jpg">
-<meta name="theme-color" content="#4f2a94">
+<meta name="theme-color" content="#4B238A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fbeecb' d='M6 8h4v7H6z'/%3E%3Cpath fill='%23b82436' d='M5 2h6v1h2v2h1v4H2V5h1V3h2z'/%3E%3Cpath fill='%23fff' d='M5 4h2v2H5zM10 5h2v2h-2z'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Sansita Swashed";font-weight:300 900;src:url(../fonts/sansita-swashed-latin-ext-wght-normal.woff2);font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF}
@@ -33,29 +33,32 @@ summary::after{content:"+";margin-left:auto;font-size:1.3em}details[open] summar
 html:not([data-l=en]) [lang=en].t,html[data-l=en] [lang=pl].t{display:none}
 @media(max-width:760px){nav .me{flex:1 0 100%}nav{position:relative;padding-right:0}nav button{position:absolute;right:0;top:12px}nav{gap:0 18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-:root{color-scheme:light;--ink:#1c1226;--soil:#38203a;--grass:#d8f27a;--red:#b82436;--gold:#f6bb3a;--cream:#fff3d6}
-body{margin:0;background:var(--ink);color:var(--cream);font:17px/1.6 Andika,system-ui,sans-serif;overflow-x:clip}
+:root{color-scheme:light;--violet:#4B238A;--gold:#E5B83B;--pink:#E8C6D8;--ink:#2b1254;--lav:#cdbfe6;--sky:#b5d8ea;--milk:#fff8ea}
+body{margin:0;background:var(--violet);color:var(--ink);font:18px/1.6 "Trebuchet MS",Andika,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Sansita Swashed",Georgia,serif;font-weight:800;line-height:1.05;text-wrap:balance}
-h2{font-size:clamp(40px,5vw,62px)}h3{font-size:27px}
+h2{font-size:clamp(42px,5.4vw,68px)}h3{font-size:27px}
+/* litery jak w logo: fiolet w złotej obwódce */
+h2,.dy{color:var(--violet);-webkit-text-stroke:.17em var(--gold);paint-order:stroke fill;filter:drop-shadow(0 3px 0 #a8741c);letter-spacing:.015em;padding-left:.06em}
 section{padding-block:clamp(60px,8vw,104px)}
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:8px 24px;border-radius:26px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;border:0;border-bottom:5px solid #a4541c}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:8px 24px;border-radius:26px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;border:0;border-bottom:5px solid #a8741c}
 .btn:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <style>
-.hero{position:relative;background:#4f2a94;overflow:hidden}
-.logo{display:block;width:100%;height:max(min(56.25vw,86vh),47vw);object-fit:cover}
+@media(min-width:761px){.hero nav{padding-block:6px}}.hero{position:relative;background:var(--violet);overflow:hidden}
+.logo{display:block;width:100%;height:clamp(39vw,100svh - 146px,56.25vw);object-fit:cover;object-position:50% 33%}
 .hero nav{position:relative;z-index:2;color:#fff;}.hero nav .me{font:800 25px "Sansita Swashed",serif}
 h1{margin:0;line-height:0}
-.ti p{margin:auto;max-width:none;padding:30px 0 34px;text-align:center;font-size:clamp(19px,1.8vw,25px);line-height:1.45;text-wrap:balance}
+.ti{max-width:none;border-top:5px solid var(--gold);border-bottom:5px solid var(--gold)}
+.ti p{margin:auto;max-width:none;padding:13px 0 15px;color:var(--milk);text-align:center;font-size:clamp(19px,1.8vw,25px);line-height:1.45;text-wrap:balance}
 .hero nav{position:relative;z-index:5}
 .hero .more-p{position:relative;border:0}
 .hero .more-p summary{min-height:44px;padding:0;gap:8px;font-size:inherit;font-weight:inherit;white-space:nowrap}.hero .more-p summary:hover{text-decoration:underline}
 .hero nav{font-weight:700}.hero .more-p summary::after{content:"";width:8px;height:8px;margin:-5px 2px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
 .hero .more-p[open] summary::after{content:"";margin-top:5px;transform:rotate(225deg)}
-.hero .more-p div{position:absolute;right:0;top:calc(100% + 4px);min-width:210px;padding:6px;background:var(--ink);color:var(--cream);border:4px solid #d9ab6c;border-radius:14px;text-shadow:none}
-.hero .more-p div a{display:flex;padding:0 14px;border-radius:8px;white-space:nowrap}.hero .more-p div a:hover,.hero .more-p div a:focus-visible{background:var(--soil)}
+.hero .more-p div{position:absolute;right:0;top:calc(100% + 4px);min-width:210px;padding:6px;background:var(--violet);color:var(--milk);border:4px solid var(--gold);border-radius:14px;text-shadow:none}
+.hero .more-p div a{display:flex;padding:0 14px;border-radius:8px;white-space:nowrap}.hero .more-p div a:hover,.hero .more-p div a:focus-visible{background:#6a3fb0}
 @media(max-width:760px){.hero .more-p{position:static}.hero .more-p div{left:0;right:0;top:calc(100% - 8px)}}
 </style>
 <header class="hero" id="top">
@@ -72,9 +75,9 @@ h1{margin:0;line-height:0}
 <main>
 <style>
 #gra .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 72px;align-items:start}
-#gra p{margin-top:18px;font-size:21px}#gra small{display:block;margin-top:22px;font-size:16px;color:#d9ab6c}
-dl.f{background:var(--soil);border-radius:14px;padding:12px 26px}
-dl.f div{display:flex;justify-content:space-between;gap:20px;padding:12px 0}dl.f div+div{border-top:2px solid #5c3444}dl.f dt{color:#d9ab6c}dl.f dd{margin:0;font-weight:700;text-align:right}
+#gra{background:linear-gradient(var(--pink),var(--lav))}#gra p{margin-top:20px;font-size:20px}
+dl.f{background:var(--violet);color:var(--milk);border:5px solid var(--gold);border-radius:14px;padding:10px 24px}
+dl.f div{display:flex;justify-content:space-between;gap:20px;padding:12px 0}dl.f div+div{border-top:2px solid #6f49ad}dl.f dt{color:var(--gold)}dl.f dd{margin:0;font-weight:700;text-align:right}
 @media(max-width:800px){#gra .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="gra"><div class="in">
@@ -89,13 +92,13 @@ dl.f div{display:flex;justify-content:space-between;gap:20px;padding:12px 0}dl.f
 </div></section>
 
 <style>
-#co{background:#1f5a34;color:var(--cream)}#co h2{color:var(--gold)}
+#co{background:linear-gradient(var(--lav),var(--sky))}
 .wd{display:grid;grid-template-columns:320fr 424fr;gap:20px;margin:36px 0 22px}
-.wd img{width:100%;image-rendering:pixelated;border-radius:8px}.wd figcaption{margin-top:10px;font:800 24px "Sansita Swashed",serif}
+.wd img{width:100%;image-rendering:pixelated;border:5px solid var(--violet);border-radius:10px}.wd figcaption{margin-top:10px;font:800 24px "Sansita Swashed",serif}
 .wd+p{margin:0 0 52px;font-size:19px}
-.wd.eq{grid-template-columns:1fr 1fr;margin-top:22px}.wd.eq figcaption{font:17px/1.55 Andika,sans-serif}.wd.eq b{display:block;font:800 24px/1.2 "Sansita Swashed",serif;margin-bottom:4px}.dy{font-size:clamp(30px,3.4vw,42px);color:var(--gold)}
+.wd.eq{grid-template-columns:1fr 1fr;margin-top:22px}.wd.eq figcaption{font:inherit}.wd.eq b{display:block;font:800 24px/1.2 "Sansita Swashed",serif;margin-bottom:4px}.dy{font-size:clamp(32px,3.6vw,44px)}
 @media(max-width:640px){.wd,.wd.eq{grid-template-columns:minmax(0,1fr)}.wd:not(.eq) figure:first-child img{width:75.5%}}
-.fe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 48px}.fe h3{margin-bottom:8px}
+.fe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 48px}.fe h3{margin-bottom:8px;color:var(--violet)}.wd b{color:var(--violet)}
 @media(max-width:900px){.fe{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.fe{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="co"><div class="in">
@@ -126,13 +129,13 @@ dl.f div{display:flex;justify-content:space-between;gap:20px;padding:12px 0}dl.f
 </div></section>
 
 <style>
-#start{background:#2c3590}
+#start{background:var(--violet);color:var(--milk);border-block:5px solid var(--gold)}#start h2{color:var(--gold);-webkit-text-stroke:0;filter:none}#start h3{color:var(--pink)}
 .hw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 72px;margin-top:38px;align-items:start}
 .hw ol{list-style:none;padding:0;counter-reset:s}.hw ol li{counter-increment:s;display:grid;grid-template-columns:66px minmax(0,1fr);margin-bottom:28px}
-.hw ol li::before{content:counter(s);width:46px;height:46px;display:grid;place-items:center;border-radius:50% 50% 34% 34%;background:var(--red);font:800 25px "Sansita Swashed",serif}
+.hw ol li::before{content:counter(s);width:46px;height:46px;display:grid;place-items:center;border-radius:50% 50% 34% 34%;background:var(--gold);color:var(--violet);font:800 25px "Sansita Swashed",serif}
 .hw h3{margin-bottom:6px}
 .keys{display:grid;gap:14px}.keys div{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:18px;font-size:21px}
-kbd{display:grid;place-items:center;height:52px;border-radius:9px;background:var(--cream);color:var(--ink);font:700 21px Andika,sans-serif;border-bottom:6px solid #bb9a88}
+kbd{display:grid;place-items:center;height:52px;border-radius:9px;background:var(--pink);color:var(--ink);font:700 21px "Trebuchet MS",Andika,sans-serif;border-bottom:6px solid #a77f9c}
 .hw .btn{margin-top:8px}
 @media(max-width:800px){.hw{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -147,8 +150,8 @@ kbd{display:grid;place-items:center;height:52px;border-radius:9px;background:var
 </div></section>
 
 <style>
-#faq{background:#123a3f}#faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px 64px;align-items:start}
-details{border-bottom:2px solid #2f8450}summary{font-weight:700;font-size:21px;padding:12px 0}details p{padding:0 0 20px}
+#faq{background:linear-gradient(var(--pink),#d9dcee)}#faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px 64px;align-items:start}
+#faq details{border-bottom:3px solid var(--violet)}summary{font-weight:700;font-size:21px;padding:12px 0}details p{padding:0 0 20px}
 @media(max-width:800px){#faq .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="faq"><div class="in"><h2><span class="t" lang="pl">Pytania</span><span class="t" lang="en">Questions</span></h2><div>
@@ -158,8 +161,8 @@ details{border-bottom:2px solid #2f8450}summary{font-weight:700;font-size:21px;p
 </div></div></section>
 
 <style>
-#herbata{background:var(--red)}#herbata p{margin:14px 0 24px;font-size:21px}
-footer{padding-block:44px;font-size:17px}footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
+#herbata{background:url(kraina.webp) 50% 100%/max(100%,900px) auto no-repeat,linear-gradient(#d9dcee,#c4e3ea 45%,#f3efd9);padding-bottom:max(29vw,270px);text-align:center}#herbata p{margin:20px auto 24px;font-size:20px}#herbata .row{justify-content:center}@media(max-width:760px){#herbata{background-position:100% 100%,0 0}}
+footer{padding-block:36px;font-size:17px;color:var(--milk);border-top:5px solid var(--gold)}footer .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
 @media(max-width:800px){footer .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="herbata"><div class="in"><h2><span class="t" lang="pl">Postaw mi herbatę</span><span class="t" lang="en">Buy me a tea</span></h2><p><span class="t" lang="pl">Lomax Plus będzie darmowy. Jeśli lubisz takie powroty, możesz wesprzeć mnie jednorazowo, bez subskrypcji.</span><span class="t" lang="en">Lomax Plus will be free. If you enjoy comebacks like this, you can leave a one-time tip, with no subscription.</span></p>
@@ -170,10 +173,10 @@ footer{padding-block:44px;font-size:17px}footer .in{display:grid;grid-template-c
 .cnt{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-top:18px;font-size:18px}.cnt[hidden]{display:none}
 .cnt .d{display:flex}.cnt i{font-style:normal}
 /* cyfry na kapeluszach muchomorów */
-.cnt .d{gap:5px;align-items:flex-end;border-bottom:7px solid #3a9f42}
-.cnt b{display:grid;place-items:center;width:48px;height:36px;border-radius:26px 26px 9px 9px;background:radial-gradient(circle at 16% 62%,#fff6df 3px,#0000 4px),radial-gradient(circle at 84% 50%,#fff6df 4px,#0000 5px),radial-gradient(circle at 62% 9%,#fff6df 3px,#0000 4px),linear-gradient(#e24a3a,#b82436);color:#fff;font:800 25px/1 "Sansita Swashed",Georgia,serif}
+.cnt .d{gap:5px;align-items:flex-end;border-bottom:7px solid #6f9f3f}
+.cnt b{display:grid;place-items:center;width:48px;height:36px;border-radius:26px 26px 9px 9px;background:radial-gradient(circle at 16% 62%,#fff6df 3px,#0000 4px),radial-gradient(circle at 84% 50%,#fff6df 4px,#0000 5px),radial-gradient(circle at 62% 9%,#fff6df 3px,#0000 4px),linear-gradient(#a675d6,#7a45b4);color:#fff;font:800 25px/1 "Sansita Swashed",Georgia,serif}
 .cnt i::after{content:"";display:block;width:17px;height:17px;margin:auto;background:linear-gradient(90deg,#fbeecb,#bb9a88)}
-.cnt i:nth-child(even) b{background-color:#2c3590;background-image:radial-gradient(circle at 16% 62%,#fff6df 3px,#0000 4px),radial-gradient(circle at 84% 50%,#fff6df 4px,#0000 5px),radial-gradient(circle at 62% 9%,#fff6df 3px,#0000 4px),linear-gradient(#3d62c4,#2c3590)}.cnt i:nth-child(3n)::after{height:25px}
+.cnt i:nth-child(even) b{background-image:radial-gradient(circle at 16% 62%,#fff6df 3px,#0000 4px),radial-gradient(circle at 84% 50%,#fff6df 4px,#0000 5px),radial-gradient(circle at 62% 9%,#fff6df 3px,#0000 4px),linear-gradient(#d4566a,#a82c48)}.cnt i:nth-child(3n)::after{height:25px}
 </style>
 <div class="cnt" id="cnt" data-n="herbaciarz-lomax" hidden><span><span class="t" lang="pl">Odwiedziny tej krainy</span><span class="t" lang="en">Visits to this land</span></span><span class="d" role="img"></span></div>
 </div></footer>
