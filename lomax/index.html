@@ -107,6 +107,12 @@ dl.f div{display:flex;justify-content:space-between;gap:20px;padding:12px 0}dl.f
 .cmp b{position:absolute;z-index:1;bottom:0;left:0;padding:5px 16px;background:var(--violet);color:var(--milk);border-radius:0 10px 0 0;pointer-events:none}.cmp .r{left:auto;right:0;border-radius:10px 0 0 0}
 @media(max-width:640px){.cmp{aspect-ratio:1}.cmp img{object-fit:cover;object-position:45% 50%}}
 .cmp+p{margin:20px auto 60px}
+.tv{position:relative;max-width:924px;margin:22px auto 76px}
+.tv div{padding:clamp(12px,2.6vw,28px);border:4px solid var(--violet);border-radius:clamp(26px,4vw,44px);background:linear-gradient(#6b4a2f,#4a2f1f);position:relative;z-index:1}
+.tv img{width:100%;border:6px solid #17101f;border-radius:clamp(18px,3vw,34px)}
+.tv div::before{content:"";position:absolute;z-index:-1;inset:auto 16% -20px;height:18px;border:solid var(--violet);border-width:0 26px;transform:perspective(60px) rotateX(12deg)}
+.tv figcaption{margin-top:36px;font:800 24px/1.25 "Sansita Swashed",serif;color:var(--violet);text-wrap:balance}
+@media(max-width:640px){.tv img{aspect-ratio:1;object-fit:cover;object-position:48% 50%}}
 .fe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 48px}.fe h3{margin-bottom:8px;color:var(--violet)}.wd b{color:var(--violet)}
 @media(max-width:900px){.fe{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.fe{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -120,6 +126,7 @@ dl.f div{display:flex;justify-content:space-between;gap:20px;padding:12px 0}dl.f
   <h3 class="dy"><span class="t" lang="pl">Piksele albo gładkie krawędzie</span><span class="t" lang="en">Pixels or smooth edges</span></h3>
   <div class="cmp" id="cmp"><img src="lomax-gladko.webp?v=2" width="848" height="480" loading="lazy" alt="Zbliżenie klatki z filtrem Scale2x i wygładzaniem" data-en="A close-up of a frame with the Scale2x filter and smoothing"><img class="old" src="lomax-piksele.webp?v=2" width="848" height="480" loading="lazy" alt="To samo zbliżenie w oryginale, z ostrymi pikselami" data-en="The same close-up in the original, with sharp pixels"><b><span class="t" lang="pl">Oryginał</span><span class="t" lang="en">Original</span></b><b class="r">Scale2x + <span class="t" lang="pl">wygładzanie</span><span class="t" lang="en">smoothing</span></b><i></i><input id="cmpx" type="range" min="0" max="100" step=".1" value="50" aria-label="Oryginał / Original – Scale2x"></div>
   <p><span class="t" lang="pl">Przesuń suwak, żeby porównać. Filtr Scale2x i wygładzanie włączysz w menu, w dziale Grafika.</span><span class="t" lang="en">Drag the slider to compare. You turn on the Scale2x filter and smoothing in the menu, under Graphics.</span></p>
+  <figure class="tv"><div><img src="lomax-crt.webp" width="848" height="480" loading="lazy" alt="Zbliżenie na Lomaxa z filtrem CRT: widać linie i siatkę jak na starym telewizorze" data-en="A close-up of Lomax with the CRT filter: lines and a grid like on an old TV set"></div><figcaption><span class="t" lang="pl">Można też powspominać stare czasy... - Filtr CRT</span><span class="t" lang="en">You can also reminisce about the old days... - CRT filter</span></figcaption></figure>
   <h3 class="dy"><span class="t" lang="pl">Dymki, które da się przeczytać</span><span class="t" lang="en">Speech bubbles you can actually read</span></h3>
   <div class="wd eq" style="margin-bottom:60px">
     <figure><img src="dymek-stary.png" width="960" height="540" loading="lazy" alt="Stare okienko dialogu: szare tło, nachodzące na siebie linie, tekst bez polskich znaków" data-en="The old dialog box: grey background, overlapping lines, no Polish letters"><figcaption><b><span class="t" lang="pl">Przedtem</span><span class="t" lang="en">Before</span></b><span class="t" lang="pl">Szare tło, linie nachodzą na siebie, a „CZEŚĆ” to „CZESC”.</span><span class="t" lang="en">A grey background, overlapping lines and Polish text without its accents.</span></figcaption></figure>
@@ -185,10 +192,9 @@ footer{padding-block:36px;font-size:17px;color:var(--milk);border-top:5px solid 
 .cnt{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-top:18px;font-size:18px}.cnt[hidden]{display:none}
 .cnt .d{display:flex}.cnt i{font-style:normal}
 /* cyfry jak w logo, na pastelowym niebie */
-.cnt .d{align-items:center;padding:6px 16px 8px 18px;border:4px solid var(--gold);border-radius:14px;background:linear-gradient(100deg,var(--pink),var(--lav) 45%,var(--sky))}
-.cnt b{display:block;font:800 40px/1.1 "Sansita Swashed",Georgia,serif;color:var(--violet);-webkit-text-stroke:.17em var(--gold);paint-order:stroke fill;filter:drop-shadow(0 2px 0 #a8741c);margin-inline:1px;transform:rotate(-5deg)}
-.cnt i:nth-child(even) b{transform:translateY(3px) rotate(4deg)}
-.cnt .d img{width:58px;height:58px;margin:-16px -6px -4px 8px;rotate:8deg}
+.cnt .d{align-items:center;gap:2px;padding:5px 14px 5px 16px;border:4px solid var(--gold);border-radius:14px;background:linear-gradient(100deg,var(--pink),var(--lav) 45%,var(--sky))}
+.cnt b{display:block;font:800 40px/44px "Sansita Swashed",Georgia,serif;color:var(--violet);-webkit-text-stroke:.17em var(--gold);paint-order:stroke fill;filter:drop-shadow(0 2px 0 #a8741c);min-width:28px;margin-top:-6px;text-align:center}
+.cnt .d img{width:46px;height:46px;margin-left:10px}
 </style>
 <div class="cnt" id="cnt" data-n="herbaciarz-lomax" hidden><span><span class="t" lang="pl">Odwiedziny tej krainy</span><span class="t" lang="en">Visits to this land</span></span><span class="d" role="img"></span></div>
 </div></footer>
